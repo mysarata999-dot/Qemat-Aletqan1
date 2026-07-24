@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b111c">
+<title>Qimat Aletqan — Car Keys & Remotes</title>
+<meta name="description" content="Replacement car keys, smart remotes, and on-the-spot programming across the UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Noto+Sans+Devanagari:wght@400;500;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---- theme variables: dark (default) ---- */
+:root, html.theme-dark, body.theme-dark{
+  --ink:#0b111c; --steel:#1a2536; --brass:#f0b64a; --brass2:#d9a441; --cut:#8fe0d3;
+  --paper:#ffffff; --muted:#c3cede; --line:rgba(240,182,74,.42);
+  --bg:#0b111c;
+  --card-a:#1b2637; --card-b:#131d2c;
+  --nav-bg:#0a1019;
+  --panel-a:#1b2637; --panel-b:#111a27;
+  --bubble:rgba(255,255,255,.10);
+  --hairline:rgba(255,255,255,.14);
+  --input-bg:rgba(255,255,255,.09);
+  --shadow:rgba(0,0,0,.55);
+  --glow1:rgba(217,164,65,.10); --glow2:rgba(127,208,196,.08);
+  --grad-b:#0d1420; --grad-c:#090e17;
+  --btn-ink:#12161d;
+  --promo-bg:#16202e; --promo-ink:#ffe9bd;
+  --ok:#4ade80; --bad:#f87171;
+  --est-bg:rgba(143,224,211,.12); --est-line:rgba(143,224,211,.45);
+}
+/* ---- light theme ---- */
+html.theme-light, body.theme-light{
+  --ink:#11161f; --steel:#e7e3d8; --brass:#8a5f08; --brass2:#6f4c05; --cut:#0f6f60;
+  --paper:#11161f; --muted:#414c5c; --line:rgba(138,95,8,.38);
+  --bg:#f7f4ec;
+  --card-a:#ffffff; --card-b:#ffffff;
+  --nav-bg:#fbf9f3;
+  --panel-a:#ffffff; --panel-b:#ffffff;
+  --bubble:rgba(0,0,0,.06);
+  --hairline:rgba(0,0,0,.14);
+  --input-bg:#ffffff;
+  --shadow:rgba(60,50,25,.22);
+  --glow1:rgba(138,95,8,.07); --glow2:rgba(15,111,96,.06);
+  --grad-b:#f4f1e8; --grad-c:#efebe0;
+  --btn-ink:#ffffff;
+  --promo-bg:#f0e6cd; --promo-ink:#4a3305;
+  --ok:#0f8a3d; --bad:#c02a20;
+  --est-bg:#e6f4f1; --est-line:rgba(15,111,96,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--bg);color:var(--paper);transition:background .25s,color .25s;font-family:'Poppins',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;position:relative}
+body.lang-ar{font-family:'Tajawal',system-ui,sans-serif}
+body.lang-hi{font-family:'Noto Sans Devanagari','Poppins',system-ui,sans-serif}
+body.lang-ur{font-family:'Noto Nastaliq Urdu','Tajawal',serif;line-height:2}
+body.lang-bn{font-family:'Noto Sans Bengali','Poppins',sans-serif}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-glow{position:absolute;inset:0;background:
+  radial-gradient(1100px 600px at 80% -10%,var(--glow1),transparent 60%),
+  radial-gradient(900px 500px at -10% 110%,var(--glow2),transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--grad-b) 45%,var(--grad-c))}
+.bg-bitting{position:absolute;inset:0;opacity:.5;
+  background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(217,164,65,.04) 46px 48px),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M0 90 h20 v-14 h14 v14 h12 v-22 h14 v22 h16 v-10 h14 v10 h20' fill='none' stroke='%23d9a441' stroke-opacity='0.06' stroke-width='2'/></svg>")}
+.floater{position:absolute;top:110%;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-130vh) rotate(220deg)}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 22px;backdrop-filter:blur(10px);background:var(--nav-bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--paper);cursor:pointer;font-weight:800}
+.brand svg{width:52px;height:26px;flex:0 0 auto}
+.brand b{font-size:1.6rem;letter-spacing:.3px}
+body.lang-ar .brand b,body.lang-ur .brand b{font-size:1.75rem}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links button{background:none;border:0;color:var(--muted);font-family:inherit;font-weight:600;font-size:.85rem;padding:8px 12px;border-radius:9px;cursor:pointer;transition:.2s}
+.links button:hover{color:var(--paper);background:var(--bubble)}
+.links button.active{color:var(--brass);background:var(--bubble)}
+.lang-wrap{position:relative}
+.nav-right{display:flex;align-items:center;gap:10px}
+.theme-btn{display:grid;place-items:center;width:38px;height:38px;flex:0 0 auto;padding:0;
+  background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--paper);
+  cursor:pointer;transition:border-color .18s,color .18s}
+.theme-btn svg{width:18px;height:18px}
+.theme-btn:hover{border-color:var(--brass);color:var(--brass)}
+/* live open/closed pill */
+.status{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--input-bg);white-space:nowrap;font-size:.78rem}
+.status i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.status b{font-weight:700}
+.status em{font-style:normal;color:var(--muted);font-size:.72rem}
+.status.is-open i{background:var(--ok);box-shadow:0 0 0 0 rgba(67,209,122,.7);animation:livedot 2s infinite}
+.status.is-open b{color:var(--ok)}
+.status.is-closed i{background:var(--bad)}
+.status.is-closed b{color:var(--bad)}
+@keyframes livedot{70%{box-shadow:0 0 0 7px rgba(67,209,122,0)}100%{box-shadow:0 0 0 0 rgba(67,209,122,0)}}
+/* scroll progress line */
+#progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:70;
+  background:linear-gradient(90deg,var(--brass),var(--cut));transition:width .12s ease-out}
+/* nicer keyboard focus */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{
+  outline:2px solid var(--brass);outline-offset:3px;border-radius:8px}
+/* brand shine on hover */
+.brand:hover b{color:var(--brass)}
+.lang{border:1px solid var(--line);color:var(--paper);background:transparent;font-family:'Poppins',sans-serif;font-weight:600;
+  padding:8px 30px 8px 14px;border-radius:8px;font-size:.82rem;cursor:pointer;transition:border-color .18s,color .18s;white-space:nowrap;-webkit-appearance:none;appearance:none;outline:none}
+.lang:hover{border-color:var(--brass);color:var(--brass)}
+.lang option{background:var(--bg);color:var(--paper);font-weight:600}
+.lang-wrap::after{content:"▾";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--brass);font-size:.7rem;pointer-events:none}
+
+/* promo bar */
+.promo{position:sticky;top:60px;z-index:35;height:40px;overflow:hidden;background:var(--promo-bg);border-bottom:1px solid var(--line)}
+.promo-track{position:relative;height:100%;max-width:1080px;margin:0 auto}
+.promo-item{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:600;color:var(--promo-ink);opacity:0;transform:translateY(100%);transition:opacity .5s,transform .5s;padding:0 16px;text-align:center}
+.promo-item.on{opacity:1;transform:translateY(0)}
+
+/* stage / pages */
+.stage{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px;min-height:60vh}
+.page{animation:pageIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.home .hero{text-align:center;padding:70px 0 30px}
+.eyebrow{color:var(--cut);letter-spacing:2px;text-transform:uppercase;font-size:1.05rem;font-weight:700;margin-bottom:16px}
+body.lang-ar .eyebrow,body.lang-ur .eyebrow{letter-spacing:1px;font-size:1.25rem}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:1.02;font-weight:800;color:var(--paper)}
+.hero p{max-width:640px;margin:20px auto 0;color:var(--paper);opacity:.92;font-size:1.25rem;line-height:1.55}
+.hero-key{margin:32px auto 0;max-width:300px}
+.hero-key svg{width:100%;height:auto;overflow:visible}
+.keyfx{opacity:0;animation:keyIn .7s ease forwards .2s}
+@keyframes keyIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.explore-label{text-align:center;color:var(--brass);letter-spacing:3px;text-transform:uppercase;font-size:1.05rem;font-weight:700;margin:32px 0 20px}
+body.lang-ar .explore-label,body.lang-ur .explore-label{letter-spacing:1px;font-size:1.3rem}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding-bottom:40px}
+.nav-tile{text-align:start;background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;color:var(--paper);display:flex;flex-direction:column;gap:8px;transition:.25s;opacity:0;animation:card .5s ease forwards}
+.nav-tile:hover{transform:translateY(-5px);border-color:var(--brass);box-shadow:0 18px 40px -20px rgba(217,164,65,.5)}
+.nav-tile .ti{width:42px;height:42px;color:var(--brass)}
+.nav-tile .ti svg{width:100%;height:100%}
+.nav-tile b{font-size:1.15rem}
+.nav-tile .go{color:var(--muted);font-size:.85rem;font-weight:600}
+@keyframes card{to{opacity:1}}
+
+.page-head{display:flex;align-items:center;gap:16px;padding:56px 0 28px}
+.page-num{font-size:1.4rem;font-weight:800;color:var(--brass);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:56px;text-align:center}
+.page-head h1{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;position:relative;display:inline-block}
+.page-head h1::after{content:"";display:block;height:3px;width:0;margin-top:8px;border-radius:2px;
+  background:linear-gradient(90deg,var(--brass),transparent);animation:grow .8s ease forwards .25s}
+@keyframes grow{to{width:72px}}
+.page-head p{color:var(--muted);font-size:1rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-bottom:44px}
+.card-in{opacity:0;animation:cardUp .55s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes cardUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.tile,.info-box,.review{background:linear-gradient(180deg,var(--card-a),var(--card-b));border:1px solid var(--line);border-radius:16px;padding:24px;transition:.25s}
+.tile:hover,.info-box:hover,.review:hover{border-color:var(--brass);transform:translateY(-4px)}
+.ic{display:block;width:40px;height:40px;color:var(--brass);margin-bottom:12px}
+.ic.cut{color:var(--cut)}
+.ic svg{width:100%;height:100%}
+.tile h3,.info-box h3{font-size:1.08rem;margin-bottom:6px;font-weight:700}
+.info-box h3{color:var(--brass)}
+.tile p,.review p{color:var(--muted);font-size:.93rem}
+.price{display:block;margin-top:12px;color:var(--cut);font-weight:700;font-size:.9rem}
+.info-box p{color:var(--paper);font-size:.94rem;margin-bottom:2px}
+.info-box p.strong{color:var(--brass);font-weight:700}
+.info-box a{color:var(--paper);text-decoration:none;font-size:.94rem}
+.info-box a:hover{color:var(--brass)}
+.maplink{display:inline-block;margin-top:10px;color:var(--brass)!important;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hrow b{color:var(--paper);font-size:1.1rem}
+.stars{color:var(--brass);letter-spacing:2px;margin-bottom:10px;font-size:1.05rem}
+.review{position:relative}
+.review::before{content:"\201C";position:absolute;top:6px;inset-inline-end:18px;font-size:4rem;line-height:1;
+  color:var(--brass);opacity:.13;font-family:Georgia,serif;pointer-events:none}
+.review p{color:var(--paper);font-style:italic;margin-bottom:16px;font-size:.95rem;line-height:1.6}
+.rv-foot{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--hairline)}
+.rv-av{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+  color:var(--btn-ink);background:var(--brass);font-size:1rem}
+.rv-who{flex:1;min-width:0}
+.rv-who b{display:block;font-size:.9rem;color:var(--paper)}
+.rv-meta{color:var(--muted);font-size:.76rem;margin-top:1px}
+.rv-badge{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  background:var(--est-bg);color:var(--cut);font-size:.7rem;font-weight:800;border:1px solid var(--est-line)}
+.reviews-grid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.who{color:var(--muted);font-size:.85rem;font-weight:600}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;padding-bottom:44px}
+/* simple flat buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:12px 22px;border-radius:8px;border:1px solid transparent;transition:background .18s,color .18s,border-color .18s;cursor:pointer}
+.btn svg{width:17px;height:17px}
+.btn.primary{background:var(--brass);color:var(--btn-ink)}
+.btn.primary:hover{background:var(--brass2)}
+.btn.wa{background:#25d366;color:#0d2b18}
+.btn.wa:hover{background:#1fb857}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--paper)}
+.btn.ghost:hover{border-color:var(--brass);color:var(--brass)}
+.btn.done{background:var(--ok)!important;color:#062a15!important;border-color:transparent!important}
+.foot{position:relative;z-index:1;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem;padding:26px;margin-top:20px}
+
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}55%{transform:rotate(6deg)}}
+@keyframes jingle{0%,100%{transform:rotate(0)}40%{transform:rotate(12deg)}70%{transform:rotate(-8deg)}}
+@keyframes blinkEye{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* assistant */
+.ai-fab{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));inset-inline-end:22px;z-index:60;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:var(--brass);color:var(--btn-ink);box-shadow:0 6px 16px -4px var(--shadow);transition:background .18s,transform .18s}
+.ai-fab svg{width:28px;height:28px;margin:0 auto;display:block}
+.ai-fab:hover{background:var(--brass2);transform:scale(1.05)}
+.ai-fab.hidden{opacity:0;pointer-events:none;transform:scale(.6)}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px -8px rgba(217,164,65,.6)}50%{box-shadow:0 14px 44px -4px rgba(217,164,65,.85)}}
+.ai-panel{position:fixed;bottom:22px;inset-inline-end:22px;z-index:61;width:min(380px,calc(100vw - 28px));height:min(560px,80vh);background:linear-gradient(180deg,var(--panel-a),var(--panel-b));border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(20px) scale(.96);transition:.28s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 70px -20px var(--shadow)}
+.ai-panel.show{opacity:1;pointer-events:auto;transform:none}
+.ai-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(217,164,65,.12),transparent)}
+.ai-head b{display:block;font-size:1rem}
+.ai-head span{color:var(--muted);font-size:.78rem}
+.ai-x{background:none;border:0;color:var(--muted);font-size:1rem;cursor:pointer}
+.ai-x:hover{color:var(--paper)}
+.ai-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:85%;padding:11px 14px;border-radius:14px;font-size:.9rem;line-height:1.5;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bubble.assistant{background:var(--bubble);border:1px solid var(--line);align-self:flex-start;border-bottom-inline-start:4px solid var(--brass)}
+.bubble.user{background:var(--brass);color:var(--btn-ink);align-self:flex-end;font-weight:600}
+.est{margin-top:10px;background:var(--est-bg);border:1px solid var(--est-line);border-radius:10px;padding:10px}
+.est-label{color:var(--cut);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.est-row{display:flex;justify-content:space-between;font-size:.85rem;padding:2px 0}
+.est-row.total{border-top:1px dashed var(--hairline);margin-top:4px;padding-top:6px;color:var(--cut);font-weight:700}
+.est-note{color:var(--muted);font-size:.72rem;margin-top:6px}
+.typing{display:flex;gap:4px}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--brass);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.ai-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);font-family:inherit;
+  font-size:.75rem;font-weight:600;padding:6px 11px;border-radius:6px;cursor:pointer;transition:border-color .18s,color .18s;white-space:nowrap}
+.chip:hover{border-color:var(--brass);color:var(--brass)}
+.ai-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ai-input input{flex:1;background:var(--input-bg);border:1px solid var(--line);border-radius:10px;color:var(--paper);padding:11px 12px;font-family:inherit;font-size:16px;outline:none;min-width:0}
+.ai-input input:focus{border-color:var(--brass)}
+.ai-input button{background:var(--brass);color:var(--btn-ink);border:0;border-radius:8px;padding:0 16px;font-family:inherit;font-weight:600;cursor:pointer;transition:background .18s}
+.ai-input button:hover{background:var(--brass2)}
+.ai-input button:disabled{opacity:.5}
+
+/* ============ RESPONSIVE ============ */
+/* tablets */
+@media(max-width:900px){
+  .stage{padding:0 18px}
+  .hero h1{font-size:clamp(2rem,7vw,3.2rem)}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
+/* phones */
+@media(max-width:640px){
+  /* --- readability first: quiet the busy background so text stands out --- */
+  .bg-bitting{opacity:.14}
+  .floater{display:none}
+  .bg-glow{opacity:.55}
+  /* solid card backgrounds + slightly heavier text on small screens */
+  .tile,.info-box,.review,.nav-tile{background:var(--card-a);border-color:var(--line)}
+  .tile p,.review p,.info-box p,.nav-tile .go{color:var(--muted);font-size:.95rem}
+  .hero p{color:var(--paper);opacity:1}
+  .eyebrow{color:var(--cut);opacity:1}
+  .page-head p{color:var(--muted)}
+  body{-webkit-font-smoothing:antialiased}
+
+  .nav{flex-wrap:wrap;gap:10px;padding:10px 14px}
+  .brand{order:1}
+  .nav-right{order:2;margin-inline-start:auto}
+  /* nav links become a scrollable strip instead of disappearing */
+  .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:2px;
+    padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .links::-webkit-scrollbar{display:none}
+  .links button{flex:0 0 auto;font-size:.82rem;padding:7px 10px}
+  .brand svg{width:42px;height:22px}
+  .brand b{font-size:1.25rem}
+  body.lang-ar .brand b,body.lang-ur .brand b{font-size:1.35rem}
+  .status{padding:5px 9px;font-size:.7rem}
+  .status em{display:none}
+  .theme-btn{width:34px;height:34px}
+  .lang{padding:7px 26px 7px 10px;font-size:.76rem}
+
+  .promo{top:auto;position:relative;height:auto;min-height:36px}
+  .promo-item{font-size:.8rem;position:absolute}
+
+  .stage{padding:0 14px}
+  .hero{padding:38px 0 20px!important}
+  .hero h1{font-size:clamp(1.9rem,8.5vw,2.6rem)}
+  .hero p{font-size:1.02rem}
+  .eyebrow{font-size:.9rem;letter-spacing:1.5px}
+  .hero-key{max-width:210px;margin-top:24px}
+  .explore-label{font-size:.92rem;margin:24px 0 14px}
+
+  .tiles,.grid{grid-template-columns:1fr;gap:12px;padding-bottom:32px}
+  .nav-tile,.tile,.info-box,.review{padding:18px}
+  .page-head{padding:32px 0 20px;gap:12px}
+  .page-num{font-size:1.1rem;padding:6px 10px;min-width:46px}
+  .page-head h1{font-size:1.6rem}
+  .page-head p{font-size:.92rem}
+
+  .cta-row{gap:10px}
+  .cta-row .btn{flex:1 1 100%;justify-content:center}
+
+  /* assistant becomes a near-fullscreen sheet */
+  .ai-panel{inset-inline:8px;bottom:8px;width:auto;height:min(78vh,560px);border-radius:16px}
+  .ai-fab{width:52px;height:52px;bottom:16px;inset-inline-end:16px}
+  .ai-fab svg{width:24px;height:24px}
+  .chip{font-size:.72rem;padding:5px 9px}
+  .reviews-grid{grid-template-columns:1fr}
+}
+/* very small phones */
+@media(max-width:380px){
+  .brand b{font-size:1.1rem}
+  .hero h1{font-size:1.7rem}
+  .btn{padding:11px 16px;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){.floater{animation:none}}
+</style>
+</head>
+<script>
+(function(){
+  var th="dark";
+  try{
+    var sv=localStorage.getItem("qa-theme");
+    if(sv==="light"||sv==="dark") th=sv;
+    else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches) th="light";
+  }catch(e){}
+  document.documentElement.className="theme-"+th;
+})();
+</script>
+<body class="lang-en">
+<div id="progress"></div>
+<div class="bg" aria-hidden="true"><div class="bg-glow"></div><div class="bg-bitting"></div></div>
+<div id="app"></div>
+<script>
+const PRICES = {
+  key_cutting:     { en: "Key cutting",         ar: "قص المفاتيح",        hi: "चाबी काटना",         ur: "چابی کاٹنا", bn: "চাবি কাটা",           base: 25,  unit: "AED" },
+  remote_program:  { en: "Remote programming",  ar: "برمجة الريموت",      hi: "रिमोट प्रोग्रामिंग",  ur: "ریموٹ پروگرامنگ", bn: "রিমোট প্রোগ্রামিং",       base: 90,  unit: "AED" },
+  lost_key:        { en: "Lost key replacement",ar: "بدل مفتاح مفقود",     hi: "खोई चाबी का बदल",     ur: "گمشدہ چابی کا متبادل", bn: "হারানো চাবির বদলি",   base: 250, unit: "AED" },
+  fob_repair:      { en: "Fob repair",          ar: "إصلاح الريموت",      hi: "फ़ॉब मरम्मत",         ur: "فوب مرمت", bn: "ফব মেরামত",             base: 60,  unit: "AED" },
+  immobilizer:     { en: "Immobilizer coding",  ar: "برمجة الإيموبيلايزر", hi: "इमोबिलाइज़र कोडिंग",  ur: "اموبلائزر کوڈنگ", bn: "ইমোবিলাইজার কোডিং",       base: 150, unit: "AED" },
+  emergency:       { en: "24/7 emergency call", ar: "طوارئ ٢٤/٧",         hi: "24/7 आपातकाल",       ur: "24/7 ایمرجنسی", bn: "২৪/৭ জরুরি সেবা",         base: 200, unit: "AED" },
+  smart_remote:    { en: "Smart remote",        ar: "ريموت ذكي",          hi: "स्मार्ट रिमोट",       ur: "اسمارٹ ریموٹ", bn: "স্মার্ট রিমোট",          base: 120, unit: "AED" },
+  flip_key:        { en: "Flip key",            ar: "مفتاح قابل للطي",     hi: "फ्लिप चाबी",          ur: "فلپ چابی", bn: "ফ্লিপ চাবি",             base: 90,  unit: "AED" },
+  chip:            { en: "Transponder chip",    ar: "شريحة ترانسبوندر",    hi: "ट्रांसपोंडर चिप",     ur: "ٹرانسپونڈر چپ", bn: "ট্রান্সপন্ডার চিপ",         base: 40,  unit: "AED" },
+  battery:         { en: "Fob battery",         ar: "بطارية ريموت",       hi: "फ़ॉब बैटरी",          ur: "فوب بیٹری", bn: "ফব ব্যাটারি",            base: 8,   unit: "AED" },
+};
+
+// keyword → service map for the calculator
+const KEYWORDS = [
+  [["cut", "قص", "نسخ", "duplicate", "copy", "चाबी काट", "काटन", "چابی کاٹ", "চাবি কাট","কাটান"], "key_cutting"],
+  [["program", "برمج", "code", "coding", "برمجة", "प्रोग्राम", "कोडिंग", "پروگرام", "کوڈنگ", "প্রোগ্রাম","প্রোগ্রামিং"], "remote_program"],
+  [["lost", "مفقود", "all keys", "فقدت", "no key", "खोई", "खो गई", "گمشدہ", "کھو گئ", "হারানো","হারিয়ে"], "lost_key"],
+  [["repair", "fix", "إصلاح", "broken", "بطارية", "battery", "मरम्मत", "बैटरी", "مرمت", "بیٹری", "মেরামত","ব্যাটারি"], "fob_repair"],
+  [["immobil", "transponder", "chip", "شريحة", "إيموبيل", "इमोबिलाइज़र", "चिप", "اموبلائزر", "چپ", "ইমোবিলাইজার","চিপ"], "immobilizer"],
+  [["emergency", "locked out", "طوارئ", "urgent", "night", "आपातकाल", "लॉक", "ایمرجنسی", "لاک", "জরুরি","আটকে"], "emergency"],
+  [["smart remote", "keyless", "ريموت ذكي", "push", "स्मार्ट रिमोट", "اسمارٹ ریموٹ", "স্মার্ট রিমোট"], "smart_remote"],
+  [["flip", "folding", "قابل للطي", "फ्लिप", "فلپ", "ফ্লিপ"], "flip_key"],
+];
+
+function estimate(text) {
+  const t = text.toLowerCase();
+  const hits = [];
+  for (const [words, key] of KEYWORDS) {
+    if (words.some((w) => t.includes(w))) hits.push(key);
+  }
+  if (hits.length === 0) return null;
+  const unique = [...new Set(hits)];
+  const total = unique.reduce((s, k) => s + PRICES[k].base, 0);
+  return { items: unique, total };
+}
+
+// ---------- translations ----------
+const T = {
+  en: {
+    dir: "ltr",
+    brand: "Qimat Aletqan",
+    tagline: "Car Keys · Remotes · Programming",
+    nav: { home: "Home", services: "Services", products: "Products", location: "Location", hours: "Hours", reviews: "Reviews", contact: "Contact" },
+    hero_title: "Cut. Programmed.\nDriving in minutes.",
+    hero_sub: "Replacement car keys, smart remotes, and on-the-spot programming for almost every make and model.",
+    hero_cta: "Ask the assistant",
+    hero_cta2: "Browse services",
+    explore: "Explore",
+    pages: {
+      services: { t: "Services", s: "What we do at the counter and on-site." },
+      products: { t: "Products", s: "Keys, remotes, and parts in stock." },
+      location: { t: "Location", s: "Visit us at the store — easy parking in front of the shop." },
+      hours: { t: "Working Hours", s: "When you can find us at the counter." },
+      reviews: { t: "Reviews", s: "What customers say after driving off." },
+      contact: { t: "Contact", s: "Call, email, or message us — we reply fast." },
+    },
+    services: [
+      ["Key cutting", "Precision-cut keys for cars, trucks, and motorcycles.", "25"],
+      ["Remote programming", "On-site coding for smart keys and remote fobs.", "90"],
+      ["Lost key replacement", "All keys lost? We build a new set from scratch.", "250"],
+      ["Fob repair", "Battery swaps, shell replacement, and button fixes.", "60"],
+      ["Immobilizer coding", "Transponder chip cloning and ECU key sync.", "150"],
+      ["24/7 emergency", "Locked out? Mobile call-out across the city.", "200"],
+    ],
+    products: [
+      ["Blank keys", "Mechanical blanks for a wide range of brands.", "From 25"],
+      ["Smart remotes", "Keyless entry fobs with push-to-start support.", "From 120"],
+      ["Flip keys", "Folding remote keys with fresh cut & coding.", "From 90"],
+      ["Transponder chips", "Genuine chips for anti-theft immobilizers.", "From 40"],
+      ["Fob shells & cases", "Replacement housings, buttons, and covers.", "From 20"],
+      ["Fob batteries", "Long-life cells for every common remote.", "From 8"],
+    ],
+    address: ["Qimat Aletqan Auto Keys", "Al Qusais Industrial Area", "Dubai, UAE"],
+    openMaps: "Open in Maps →",
+    hoursRows: [["Every day", "9:30 AM – 9:30 PM"], ["Service area", "All across the UAE"], ["Emergency", "Call anytime"]],
+    reviews: [
+      ["★★★★★", "Lost my only key for a 2018 Corolla on a Friday night. Wisam came to Al Nahda within the hour, cut and coded a new smart key on the spot. Absolute lifesaver.", "— Ahmed R.", "2 weeks ago · Toyota Corolla"],
+      ["★★★★★", "The dealer quoted me 900 AED for a spare remote. These guys did it for a third of the price and it works perfectly. Honest and fast.", "— Sara M.", "1 month ago · Nissan Patrol"],
+      ["★★★★☆", "Good work programming my Pajero key. Had to wait about 20 minutes but the price was fair and the guy knew exactly what he was doing.", "— Khalid T.", "3 weeks ago · Mitsubishi Pajero"],
+      ["★★★★★", "Locked my keys inside the car with the engine running in Deira. They talked me through it on WhatsApp then came and sorted it. Very professional.", "— Rajesh K.", "1 week ago · Honda Civic"],
+      ["★★★★★", "Needed a flip key repaired that two other shops gave up on. Fixed in 15 minutes, replaced the shell and battery too. Highly recommend.", "— Mohammed A.", "2 months ago · Hyundai Elantra"],
+      ["★★★★★", "Called at 9 PM expecting no answer — they picked up and came out for an emergency lockout. Reasonable price for a late-night call. Thank you!", "— Fatima H.", "5 days ago · Kia Sportage"],
+      ["★★★★☆", "Reliable service and genuine chips. My spare key has been working flawlessly for months now. Will come back for the wife's car.", "— John D.", "1 month ago · Ford Explorer"],
+    ],
+    contact: { call: "Call / WhatsApp", mail: "Email (Gmail)", visit: "Visit", phone: "0555217068", email: "wisamkey@gmail.com", addr: "Al Qusais Industrial Area, Dubai — serving all the UAE", btn1: "Call now", btn2: "Send email" },
+    status: { open: "Open now", closed: "Closed now", until: "until 9:30 PM", opens: "opens 9:30 AM" },
+    promos: [
+      "🔑 Prices start from 30 AED",
+      "⚡ Most keys cut & coded in under 30 minutes",
+      "🚗 Lost all your keys? We build a new set on-site",
+      "🕐 24/7 emergency call-out across the city",
+      "💬 Ask our assistant for an instant price",
+    ],
+    ai: {
+      title: "Qimat Aletqan Assistant",
+      sub: "Ask about a service or get a price estimate",
+      placeholder: "e.g. How much to program a smart remote?",
+      send: "Send",
+      greeting: "Hi! I'm the Qimat Aletqan assistant. Ask me about any service — key cutting, remote programming, lost keys — and I'll give you an instant price estimate. We serve customers across the UAE.",
+      chips: ["Prices", "Working hours", "Location", "Do you come to me?"],
+      estLabel: "Estimated price",
+      estNote: "Estimate only — final price confirmed at the counter.",
+      thinking: "Typing…",
+    },
+    footer: "© 2026 Qimat Aletqan Auto Keys · Serving all across the UAE.",
+  },
+  ar: {
+    dir: "rtl",
+    brand: "قمة الاتقان",
+    tagline: "مفاتيح السيارات · ريموتات · برمجة",
+    nav: { home: "الرئيسية", services: "الخدمات", products: "المنتجات", location: "الموقع", hours: "أوقات العمل", reviews: "التقييمات", contact: "تواصل" },
+    hero_title: "نقصّ، نبرمج،\nوتنطلق خلال دقائق.",
+    hero_sub: "مفاتيح سيارات بديلة، وريموتات ذكية، وبرمجة فورية لمعظم الموديلات.",
+    hero_cta: "اسأل المساعد",
+    hero_cta2: "تصفح الخدمات",
+    explore: "استكشف",
+    pages: {
+      services: { t: "الخدمات", s: "ما نقدّمه في المحل وفي الموقع." },
+      products: { t: "المنتجات", s: "مفاتيح وريموتات وقطع متوفرة." },
+      location: { t: "الموقع", s: "زُرنا في المتجر — موقف سهل أمام المحل." },
+      hours: { t: "أوقات العمل", s: "متى تجدنا في المحل." },
+      reviews: { t: "التقييمات", s: "ماذا يقول العملاء بعد انطلاقهم." },
+      contact: { t: "تواصل", s: "اتصل أو راسلنا — نرد بسرعة." },
+    },
+    services: [
+      ["قص المفاتيح", "قص دقيق لمفاتيح السيارات والشاحنات والدراجات.", "٢٥"],
+      ["برمجة الريموت", "برمجة فورية للمفاتيح الذكية والريموتات.", "٩٠"],
+      ["بدل مفتاح مفقود", "فقدت كل المفاتيح؟ نصنع طقمًا جديدًا من الصفر.", "٢٥٠"],
+      ["إصلاح الريموت", "تغيير البطارية والغلاف وإصلاح الأزرار.", "٦٠"],
+      ["برمجة الإيموبيلايزر", "نسخ شريحة الترانسبوندر ومزامنة المفتاح.", "١٥٠"],
+      ["طوارئ ٢٤/٧", "محتجز خارج سيارتك؟ خدمة متنقلة في كل المدينة.", "٢٠٠"],
+    ],
+    products: [
+      ["مفاتيح خام", "مفاتيح ميكانيكية لأنواع كثيرة من الماركات.", "يبدأ من ٢٥"],
+      ["ريموتات ذكية", "ريموتات دخول بدون مفتاح مع التشغيل بالزر.", "يبدأ من ١٢٠"],
+      ["مفاتيح قابلة للطي", "مفاتيح ريموت قابلة للطي مع قص وبرمجة.", "يبدأ من ٩٠"],
+      ["شرائح ترانسبوندر", "شرائح أصلية لأنظمة الحماية من السرقة.", "يبدأ من ٤٠"],
+      ["أغلفة وعلب الريموت", "أغلفة وأزرار وأغطية بديلة.", "يبدأ من ٢٠"],
+      ["بطاريات الريموت", "بطاريات طويلة العمر لكل الريموتات الشائعة.", "يبدأ من ٨"],
+    ],
+    address: ["قيمة الإتقان لمفاتيح السيارات", "القصيص الصناعية، دبي", "الإمارات العربية المتحدة"],
+    openMaps: "افتح في الخرائط ←",
+    hoursRows: [["كل يوم", "٩:٣٠ ص – ٩:٣٠ م"], ["نطاق الخدمة", "جميع أنحاء الإمارات"], ["الطوارئ", "اتصل في أي وقت"]],
+    reviews: [
+      ["★★★★★", "فقدت مفتاح كورولا ٢٠١٨ ليلة الجمعة. جاء وسام إلى النهدة خلال ساعة وصنع مفتاحًا ذكيًا جديدًا وبرمجه في مكانه. أنقذني فعلاً.", "— أحمد ر.", "قبل أسبوعين · تويوتا كورولا"],
+      ["★★★★★", "طلب الوكيل ٩٠٠ درهم لريموت إضافي. هؤلاء عملوه بثلث السعر ويعمل ممتاز. أمانة وسرعة.", "— سارة م.", "قبل شهر · نيسان باترول"],
+      ["★★★★☆", "شغل ممتاز في برمجة مفتاح الباجيرو. انتظرت حوالي ٢٠ دقيقة لكن السعر عادل والرجل يعرف شغله تمامًا.", "— خالد ت.", "قبل ٣ أسابيع · ميتسوبيشي باجيرو"],
+      ["★★★★★", "أقفلت مفاتيحي داخل السيارة والمحرك يعمل في ديرة. أرشدوني عبر واتساب ثم جاؤوا وحلّوها. احترافية عالية.", "— راجيش ك.", "قبل أسبوع · هوندا سيفيك"],
+      ["★★★★★", "احتجت إصلاح مفتاح قابل للطي عجز عنه محلان. أصلحوه في ١٥ دقيقة وغيّروا الغلاف والبطارية. أنصح بهم بشدة.", "— محمد أ.", "قبل شهرين · هيونداي إلنترا"],
+      ["★★★★★", "اتصلت الساعة ٩ مساءً ولم أتوقع ردًا — ردّوا وجاؤوا لحالة طوارئ. سعر معقول لمكالمة متأخرة. شكرًا!", "— فاطمة ح.", "قبل ٥ أيام · كيا سبورتاج"],
+      ["★★★★☆", "خدمة موثوقة وشرائح أصلية. مفتاحي الإضافي يعمل بلا مشاكل منذ شهور. سأعود لسيارة زوجتي.", "— جون د.", "قبل شهر · فورد إكسبلورر"],
+    ],
+    contact: { call: "اتصال / واتساب", mail: "البريد (جيميل)", visit: "زُرنا", phone: "0555217068", email: "wisamkey@gmail.com", addr: "القصيص الصناعية، دبي — نخدم جميع أنحاء الإمارات", btn1: "اتصل الآن", btn2: "أرسل بريدًا" },
+    status: { open: "مفتوح الآن", closed: "مغلق الآن", until: "حتى ٩:٣٠ م", opens: "يفتح ٩:٣٠ ص" },
+    promos: [
+      "🔑 الأسعار تبدأ من ٣٠ درهم",
+      "⚡ معظم المفاتيح تُقص وتُبرمج في أقل من ٣٠ دقيقة",
+      "🚗 فقدت كل مفاتيحك؟ نصنع طقمًا جديدًا في الموقع",
+      "🕐 خدمة طوارئ ٢٤/٧ في كل المدينة",
+      "💬 اسأل مساعدنا للحصول على سعر فوري",
+    ],
+    ai: {
+      title: "مساعد قيمة الإتقان",
+      sub: "اسأل عن أي خدمة أو احصل على تقدير سعر",
+      placeholder: "مثال: كم تكلفة برمجة ريموت ذكي؟",
+      send: "إرسال",
+      greeting: "مرحبًا! أنا مساعد قيمة الإتقان. اسألني عن أي خدمة — قص المفاتيح، برمجة الريموت، المفاتيح المفقودة — وسأعطيك تقدير سعر فوري. نخدم عملاءنا في جميع أنحاء الإمارات.",
+      chips: ["الأسعار", "أوقات العمل", "الموقع", "تأتون إليّ؟"],
+      estLabel: "السعر التقديري",
+      estNote: "تقدير فقط — يُؤكَّد السعر النهائي في المحل.",
+      thinking: "يكتب…",
+    },
+    footer: "© ٢٠٢٦ قيمة الإتقان لمفاتيح السيارات · نخدم جميع أنحاء الإمارات.",
+  },
+  hi: {
+    dir: "ltr",
+    brand: "क़ीमत अल-इतक़ान",
+    tagline: "कार चाबियाँ · रिमोट · प्रोग्रामिंग",
+    nav: { home: "होम", services: "सेवाएँ", products: "उत्पाद", location: "स्थान", hours: "समय", reviews: "समीक्षाएँ", contact: "संपर्क" },
+    hero_title: "काटो, प्रोग्राम करो,\nमिनटों में चलाओ।",
+    hero_sub: "बदली चाबियाँ, स्मार्ट रिमोट और लगभग हर मॉडल के लिए मौके पर प्रोग्रामिंग।",
+    hero_cta: "सहायक से पूछें",
+    hero_cta2: "सेवाएँ देखें",
+    explore: "देखें",
+    pages: {
+      services: { t: "सेवाएँ", s: "काउंटर पर और मौके पर हम क्या करते हैं।" },
+      products: { t: "उत्पाद", s: "चाबियाँ, रिमोट और पुर्ज़े स्टॉक में।" },
+      location: { t: "स्थान", s: "हमारे स्टोर पर आएँ — दुकान के सामने आसान पार्किंग।" },
+      hours: { t: "काम के घंटे", s: "हमें काउंटर पर कब पाएँ।" },
+      reviews: { t: "समीक्षाएँ", s: "ग्राहक चलते वक्त क्या कहते हैं।" },
+      contact: { t: "संपर्क", s: "कॉल, ईमेल या मैसेज करें — हम जल्दी जवाब देते हैं।" },
+    },
+    services: [
+      ["चाबी काटना", "कार, ट्रक और मोटरसाइकिल के लिए सटीक चाबियाँ।", "25"],
+      ["रिमोट प्रोग्रामिंग", "स्मार्ट की और रिमोट फ़ॉब की मौके पर कोडिंग।", "90"],
+      ["खोई चाबी का बदल", "सारी चाबियाँ खो गईं? हम नया सेट बनाते हैं।", "250"],
+      ["फ़ॉब मरम्मत", "बैटरी, शेल बदलना और बटन की मरम्मत।", "60"],
+      ["इमोबिलाइज़र कोडिंग", "ट्रांसपोंडर चिप क्लोनिंग और की सिंक।", "150"],
+      ["24/7 आपातकाल", "बाहर लॉक हो गए? शहर भर में मोबाइल सेवा।", "200"],
+    ],
+    products: [
+      ["ब्लैंक चाबियाँ", "कई ब्रांड के लिए मैकेनिकल ब्लैंक।", "25 से"],
+      ["स्मार्ट रिमोट", "पुश-टू-स्टार्ट सपोर्ट वाले कीलेस फ़ॉब।", "120 से"],
+      ["फ्लिप चाबियाँ", "नई कटिंग और कोडिंग के साथ फोल्डिंग की।", "90 से"],
+      ["ट्रांसपोंडर चिप", "एंटी-थेफ्ट इमोबिलाइज़र के लिए असली चिप।", "40 से"],
+      ["फ़ॉब शेल व केस", "बदली हाउसिंग, बटन और कवर।", "20 से"],
+      ["फ़ॉब बैटरी", "हर आम रिमोट के लिए लंबी चलने वाली सेल।", "8 से"],
+    ],
+    address: ["क़ीमत अल-इतक़ान ऑटो कीज़", "अल क़ुसैस इंडस्ट्रियल एरिया, दुबई", "यूएई"],
+    openMaps: "मैप में खोलें →",
+    hoursRows: [["हर दिन", "9:30 AM – 9:30 PM"], ["सेवा क्षेत्र", "पूरे यूएई में"], ["आपातकाल", "कभी भी कॉल करें"]],
+    reviews: [
+      ["★★★★★", "शुक्रवार रात 2018 कोरोला की चाबी खो गई। वसीम एक घंटे में अल नहदा आए और मौके पर नई स्मार्ट की बनाकर कोड कर दी। सच में जान बचा ली।", "— अहमद आर.", "2 हफ़्ते पहले · टोयोटा कोरोला"],
+      ["★★★★★", "डीलर स्पेयर रिमोट के 900 AED माँग रहा था। इन्होंने एक-तिहाई दाम में कर दिया और बढ़िया चलता है। ईमानदार और तेज़।", "— सारा एम.", "1 महीना पहले · निसान पेट्रोल"],
+      ["★★★★☆", "पजेरो की चाबी प्रोग्रामिंग का अच्छा काम। करीब 20 मिनट रुकना पड़ा पर दाम सही था और काम में माहिर थे।", "— खालिद टी.", "3 हफ़्ते पहले · मित्सुबिशी पजेरो"],
+      ["★★★★★", "देरा में इंजन चालू हालत में चाबी कार में लॉक हो गई। व्हाट्सएप पर समझाया फिर आकर ठीक किया। बहुत प्रोफेशनल।", "— राजेश के.", "1 हफ़्ता पहले · होंडा सिविक"],
+      ["★★★★★", "फ्लिप की की मरम्मत चाहिए थी जो दो दुकानों ने छोड़ दी। 15 मिनट में ठीक, शेल और बैटरी भी बदली। ज़रूर सुझाऊँगा।", "— मोहम्मद ए.", "2 महीने पहले · हुंडई एलांट्रा"],
+      ["★★★★★", "रात 9 बजे कॉल किया, जवाब की उम्मीद नहीं थी — उठाया और इमरजेंसी लॉकआउट के लिए आए। देर रात के हिसाब से सही दाम। शुक्रिया!", "— फ़ातिमा एच.", "5 दिन पहले · किआ स्पोर्टेज"],
+      ["★★★★☆", "भरोसेमंद सेवा और असली चिप। मेरी स्पेयर की महीनों से बिना दिक्कत चल रही है। पत्नी की कार के लिए फिर आऊँगा।", "— जॉन डी.", "1 महीना पहले · फोर्ड एक्सप्लोरर"],
+    ],
+    contact: { call: "कॉल / व्हाट्सएप", mail: "ईमेल (जीमेल)", visit: "आएँ", phone: "0555217068", email: "wisamkey@gmail.com", addr: "अल क़ुसैस इंडस्ट्रियल एरिया, दुबई — पूरे यूएई में सेवा", btn1: "अभी कॉल करें", btn2: "ईमेल भेजें" },
+    status: { open: "अभी खुला", closed: "अभी बंद", until: "9:30 PM तक", opens: "9:30 AM को खुलेगा" },
+    promos: [
+      "🔑 दाम सिर्फ़ 30 AED से शुरू",
+      "⚡ ज़्यादातर चाबियाँ 30 मिनट में तैयार",
+      "🚗 सारी चाबियाँ खो गईं? मौके पर नया सेट बनाएँ",
+      "🕐 शहर भर में 24/7 आपातकालीन सेवा",
+      "💬 तुरंत दाम के लिए सहायक से पूछें",
+    ],
+    ai: {
+      title: "क़ीमत अल-इतक़ान सहायक",
+      sub: "किसी सेवा के बारे में पूछें या दाम जानें",
+      placeholder: "जैसे: स्मार्ट रिमोट प्रोग्राम करने का कितना?",
+      send: "भेजें",
+      greeting: "नमस्ते! मैं क़ीमत अल-इतक़ान सहायक हूँ। किसी भी सेवा के बारे में पूछें — चाबी काटना, रिमोट प्रोग्रामिंग, खोई चाबी — और मैं तुरंत दाम बताऊँगा। हम पूरे यूएई में सेवा देते हैं।",
+      chips: ["दाम", "काम के घंटे", "स्थान", "आप आते हैं?"],
+      estLabel: "अनुमानित दाम",
+      estNote: "सिर्फ़ अनुमान — अंतिम दाम काउंटर पर तय होगा।",
+      thinking: "लिख रहा है…",
+    },
+    footer: "© 2026 क़ीमत अल-इतक़ान ऑटो कीज़ · पूरे यूएई में सेवा।",
+  },
+  ur: {
+    dir: "rtl",
+    brand: "قیمۃ الاتقان",
+    tagline: "گاڑی کی چابیاں · ریموٹ · پروگرامنگ",
+    nav: { home: "ہوم", services: "خدمات", products: "پروڈکٹس", location: "مقام", hours: "اوقات", reviews: "تبصرے", contact: "رابطہ" },
+    hero_title: "کاٹیں، پروگرام کریں،\nمنٹوں میں چلائیں۔",
+    hero_sub: "متبادل چابیاں، اسمارٹ ریموٹ اور تقریباً ہر ماڈل کے لیے موقع پر پروگرامنگ۔",
+    hero_cta: "اسسٹنٹ سے پوچھیں",
+    hero_cta2: "خدمات دیکھیں",
+    explore: "دیکھیں",
+    pages: {
+      services: { t: "خدمات", s: "کاؤنٹر پر اور موقع پر ہم کیا کرتے ہیں۔" },
+      products: { t: "پروڈکٹس", s: "چابیاں، ریموٹ اور پرزے اسٹاک میں۔" },
+      location: { t: "مقام", s: "ہمارے اسٹور پر آئیں — دکان کے سامنے آسان پارکنگ۔" },
+      hours: { t: "کام کے اوقات", s: "ہمیں کاؤنٹر پر کب پائیں۔" },
+      reviews: { t: "تبصرے", s: "گاہک جاتے ہوئے کیا کہتے ہیں۔" },
+      contact: { t: "رابطہ", s: "کال، ای میل یا پیغام کریں — ہم جلد جواب دیتے ہیں۔" },
+    },
+    services: [
+      ["چابی کاٹنا", "کار، ٹرک اور موٹر سائیکل کے لیے درست چابیاں۔", "25"],
+      ["ریموٹ پروگرامنگ", "اسمارٹ کی اور ریموٹ فوب کی موقع پر کوڈنگ۔", "90"],
+      ["گمشدہ چابی کا متبادل", "ساری چابیاں کھو گئیں؟ ہم نیا سیٹ بناتے ہیں۔", "250"],
+      ["فوب مرمت", "بیٹری، شیل کی تبدیلی اور بٹن کی مرمت۔", "60"],
+      ["اموبلائزر کوڈنگ", "ٹرانسپونڈر چپ کلوننگ اور کی سنک۔", "150"],
+      ["24/7 ایمرجنسی", "باہر لاک ہو گئے؟ شہر بھر میں موبائل سروس۔", "200"],
+    ],
+    products: [
+      ["خالی چابیاں", "کئی برانڈز کے لیے میکینیکل بلینک۔", "25 سے"],
+      ["اسمارٹ ریموٹ", "پش ٹو اسٹارٹ سپورٹ والے کی لیس فوب۔", "120 سے"],
+      ["فلپ چابیاں", "نئی کٹنگ اور کوڈنگ کے ساتھ فولڈنگ کی۔", "90 سے"],
+      ["ٹرانسپونڈر چپ", "اینٹی تھیفٹ اموبلائزر کے لیے اصلی چپ۔", "40 سے"],
+      ["فوب شیل و کیس", "متبادل ہاؤسنگ، بٹن اور کور۔", "20 سے"],
+      ["فوب بیٹری", "ہر عام ریموٹ کے لیے دیرپا سیل۔", "8 سے"],
+    ],
+    address: ["قیمۃ الاتقان آٹو کیز", "القصیص انڈسٹریل ایریا، دبئی", "متحدہ عرب امارات"],
+    openMaps: "میپ میں کھولیں ←",
+    hoursRows: [["ہر دن", "9:30 AM – 9:30 PM"], ["سروس ایریا", "پورے متحدہ عرب امارات میں"], ["ایمرجنسی", "کسی بھی وقت کال کریں"]],
+    reviews: [
+      ["★★★★★", "جمعہ کی رات 2018 کرولا کی چابی کھو گئی۔ وسام ایک گھنٹے میں النہدہ پہنچے اور موقع پر نئی اسمارٹ کی بنا کر کوڈ کر دی۔ واقعی جان بچا لی۔", "— احمد آر.", "2 ہفتے پہلے · ٹویوٹا کرولا"],
+      ["★★★★★", "ڈیلر اسپیئر ریموٹ کے 900 درہم مانگ رہا تھا۔ انہوں نے ایک تہائی قیمت میں کر دیا اور بہترین چل رہا ہے۔ ایماندار اور تیز۔", "— سارہ ایم.", "1 مہینہ پہلے · نسان پیٹرول"],
+      ["★★★★☆", "پجیرو کی چابی پروگرامنگ کا اچھا کام۔ تقریباً 20 منٹ انتظار کرنا پڑا مگر قیمت مناسب تھی اور کام میں ماہر تھے۔", "— خالد ٹی.", "3 ہفتے پہلے · مٹسوبشی پجیرو"],
+      ["★★★★★", "دیرہ میں انجن چلتی حالت میں چابی گاڑی میں لاک ہو گئی۔ واٹس ایپ پر رہنمائی کی پھر آ کر حل کر دیا۔ بہت پروفیشنل۔", "— راجیش کے.", "1 ہفتہ پہلے · ہونڈا سِوک"],
+      ["★★★★★", "فلپ کی کی مرمت چاہیے تھی جو دو دکانوں نے چھوڑ دی۔ 15 منٹ میں ٹھیک، شیل اور بیٹری بھی بدلی۔ ضرور مشورہ دوں گا۔", "— محمد اے.", "2 مہینے پہلے · ہنڈائی ایلنٹرا"],
+      ["★★★★★", "رات 9 بجے کال کی، جواب کی امید نہیں تھی — اٹھایا اور ایمرجنسی لاک آؤٹ کے لیے آئے۔ رات کے حساب سے مناسب قیمت۔ شکریہ!", "— فاطمہ ایچ.", "5 دن پہلے · کیا سپورٹیج"],
+      ["★★★★☆", "قابلِ بھروسہ سروس اور اصلی چپ۔ میری اسپیئر کی مہینوں سے بغیر مسئلے چل رہی ہے۔ بیوی کی گاڑی کے لیے پھر آؤں گا۔", "— جان ڈی.", "1 مہینہ پہلے · فورڈ ایکسپلورر"],
+    ],
+    contact: { call: "کال / واٹس ایپ", mail: "ای میل (جی میل)", visit: "آئیں", phone: "0555217068", email: "wisamkey@gmail.com", addr: "القصیص انڈسٹریل ایریا، دبئی — پورے متحدہ عرب امارات میں خدمت", btn1: "ابھی کال کریں", btn2: "ای میل بھیجیں" },
+    status: { open: "ابھی کھلا", closed: "ابھی بند", until: "9:30 PM تک", opens: "9:30 AM کو کھلے گا" },
+    promos: [
+      "🔑 قیمتیں صرف 30 AED سے شروع",
+      "⚡ زیادہ تر چابیاں 30 منٹ میں تیار",
+      "🚗 ساری چابیاں کھو گئیں؟ موقع پر نیا سیٹ بنائیں",
+      "🕐 شہر بھر میں 24/7 ایمرجنسی سروس",
+      "💬 فوری قیمت کے لیے اسسٹنٹ سے پوچھیں",
+    ],
+    ai: {
+      title: "قیمۃ الاتقان اسسٹنٹ",
+      sub: "کسی خدمت کے بارے میں پوچھیں یا قیمت جانیں",
+      placeholder: "مثلاً: اسمارٹ ریموٹ پروگرام کرنے کا کتنا؟",
+      send: "بھیجیں",
+      greeting: "خوش آمدید! میں قیمۃ الاتقان اسسٹنٹ ہوں۔ کسی بھی خدمت کے بارے میں پوچھیں — چابی کاٹنا، ریموٹ پروگرامنگ، گمشدہ چابی — اور میں فوراً قیمت بتاؤں گا۔ ہم پورے متحدہ عرب امارات میں خدمت دیتے ہیں۔",
+      chips: ["قیمتیں", "اوقاتِ کار", "مقام", "آپ آتے ہیں؟"],
+      estLabel: "تخمینی قیمت",
+      estNote: "صرف تخمینہ — حتمی قیمت کاؤنٹر پر طے ہوگی۔",
+      thinking: "لکھ رہا ہے…",
+    },
+    footer: "© 2026 قیمۃ الاتقان آٹو کیز · پورے متحدہ عرب امارات میں خدمت۔",
+  },
+  bn: {
+    dir: "ltr",
+    brand: "কিমাত আল-ইতকান",
+    tagline: "গাড়ির চাবি · রিমোট · প্রোগ্রামিং",
+    nav: { home: "হোম", services: "সেবা", products: "পণ্য", location: "ঠিকানা", hours: "সময়", reviews: "রিভিউ", contact: "যোগাযোগ" },
+    hero_title: "কাটা, প্রোগ্রাম করা,\nমিনিটেই চলা শুরু।",
+    hero_sub: "বদলি গাড়ির চাবি, স্মার্ট রিমোট এবং প্রায় সব মডেলের জন্য সঙ্গে সঙ্গে প্রোগ্রামিং।",
+    hero_cta: "সহকারীকে জিজ্ঞাসা করুন",
+    hero_cta2: "সেবা দেখুন",
+    explore: "দেখুন",
+    pages: {
+      services: { t: "সেবা", s: "দোকানে ও ঘটনাস্থলে আমরা যা করি।" },
+      products: { t: "পণ্য", s: "চাবি, রিমোট ও যন্ত্রাংশ স্টকে আছে।" },
+      location: { t: "ঠিকানা", s: "আমাদের দোকানে আসুন — দোকানের সামনেই সহজ পার্কিং।" },
+      hours: { t: "কাজের সময়", s: "কখন আমাদের দোকানে পাবেন।" },
+      reviews: { t: "রিভিউ", s: "গ্রাহকেরা কাজ শেষে যা বলেন।" },
+      contact: { t: "যোগাযোগ", s: "কল, ইমেইল বা মেসেজ করুন — আমরা দ্রুত উত্তর দিই।" },
+    },
+    services: [
+      ["চাবি কাটা", "গাড়ি, ট্রাক ও মোটরসাইকেলের নিখুঁত চাবি।", "25"],
+      ["রিমোট প্রোগ্রামিং", "স্মার্ট কি ও রিমোট ফবের তাৎক্ষণিক কোডিং।", "90"],
+      ["হারানো চাবির বদলি", "সব চাবি হারিয়েছে? আমরা নতুন সেট বানাই।", "250"],
+      ["ফব মেরামত", "ব্যাটারি, শেল বদল ও বোতাম মেরামত।", "60"],
+      ["ইমোবিলাইজার কোডিং", "ট্রান্সপন্ডার চিপ ক্লোনিং ও কি সিঙ্ক।", "150"],
+      ["২৪/৭ জরুরি সেবা", "গাড়ির বাইরে আটকে গেছেন? শহরজুড়ে মোবাইল সেবা।", "200"],
+    ],
+    products: [
+      ["ফাঁকা চাবি", "বিভিন্ন ব্র্যান্ডের জন্য মেকানিক্যাল ব্ল্যাঙ্ক।", "25 থেকে"],
+      ["স্মার্ট রিমোট", "পুশ-টু-স্টার্ট সাপোর্টসহ কিলেস ফব।", "120 থেকে"],
+      ["ফ্লিপ চাবি", "নতুন কাটিং ও কোডিংসহ ভাঁজ করা চাবি।", "90 থেকে"],
+      ["ট্রান্সপন্ডার চিপ", "চুরি প্রতিরোধী ইমোবিলাইজারের আসল চিপ।", "40 থেকে"],
+      ["ফব শেল ও কেস", "বদলি হাউজিং, বোতাম ও কভার।", "20 থেকে"],
+      ["ফব ব্যাটারি", "সব সাধারণ রিমোটের দীর্ঘস্থায়ী ব্যাটারি।", "8 থেকে"],
+    ],
+    address: ["কিমাত আল-ইতকান অটো কিজ", "আল কুসাইস ইন্ডাস্ট্রিয়াল এরিয়া, দুবাই", "সংযুক্ত আরব আমিরাত"],
+    openMaps: "ম্যাপে খুলুন →",
+    hoursRows: [["প্রতিদিন", "সকাল ৯:৩০ – রাত ৯:৩০"], ["সেবা এলাকা", "সমগ্র আরব আমিরাত জুড়ে"], ["জরুরি", "যেকোনো সময় কল করুন"]],
+    reviews: [
+      ["★★★★★", "শুক্রবার রাতে ২০১৮ করোলার চাবি হারাই। ওয়াসাম এক ঘণ্টার মধ্যে আল নাহদায় এসে ঘটনাস্থলেই নতুন স্মার্ট কি বানিয়ে কোড করে দেন। সত্যিই বাঁচিয়ে দিলেন।", "— আহমেদ আর.", "২ সপ্তাহ আগে · টয়োটা করোলা"],
+      ["★★★★★", "ডিলার একটি বাড়তি রিমোটের জন্য ৯০০ দিরহাম চেয়েছিল। এঁরা এক-তৃতীয়াংশ দামে করে দিলেন, দারুণ কাজ করছে। সৎ ও দ্রুত।", "— সারা এম.", "১ মাস আগে · নিসান প্যাট্রল"],
+      ["★★★★☆", "পাজেরোর চাবি প্রোগ্রামিং ভালো হয়েছে। প্রায় ২০ মিনিট অপেক্ষা করতে হয়েছে, তবে দাম ন্যায্য ছিল আর কাজ জানতেন ভালোই।", "— খালিদ টি.", "৩ সপ্তাহ আগে · মিতসুবিশি পাজেরো"],
+      ["★★★★★", "দেইরায় ইঞ্জিন চালু অবস্থায় চাবি গাড়ির ভেতরে লক হয়ে যায়। হোয়াটসঅ্যাপে বুঝিয়ে দিলেন, পরে এসে ঠিক করে দিলেন। খুব পেশাদার।", "— রাজেশ কে.", "১ সপ্তাহ আগে · হোন্ডা সিভিক"],
+      ["★★★★★", "দুটি দোকান যে ফ্লিপ কি মেরামত করতে পারেনি, তা ১৫ মিনিটে ঠিক করে শেল ও ব্যাটারিও বদলে দিলেন। অবশ্যই সুপারিশ করব।", "— মোহাম্মদ এ.", "২ মাস আগে · হুন্দাই এলান্ট্রা"],
+      ["★★★★★", "রাত ৯টায় ফোন করেছিলাম, উত্তর পাব ভাবিনি — ধরলেন এবং জরুরি লকআউটের জন্য এলেন। রাতের হিসেবে যুক্তিসঙ্গত দাম। ধন্যবাদ!", "— ফাতিমা এইচ.", "৫ দিন আগে · কিয়া স্পোর্টেজ"],
+      ["★★★★☆", "নির্ভরযোগ্য সেবা ও আসল চিপ। আমার বাড়তি চাবি মাসের পর মাস নিখুঁত চলছে। স্ত্রীর গাড়ির জন্যও আসব।", "— জন ডি.", "১ মাস আগে · ফোর্ড এক্সপ্লোরার"],
+    ],
+    contact: { call: "কল / হোয়াটসঅ্যাপ", mail: "ইমেইল (জিমেইল)", visit: "আসুন", phone: "0555217068", email: "wisamkey@gmail.com", addr: "আল কুসাইস ইন্ডাস্ট্রিয়াল এরিয়া, দুবাই — সমগ্র আমিরাতে সেবা", btn1: "এখনই কল করুন", btn2: "ইমেইল পাঠান" },
+    status: { open: "এখন খোলা", closed: "এখন বন্ধ", until: "রাত ৯:৩০ পর্যন্ত", opens: "সকাল ৯:৩০ এ খুলবে" },
+    promos: [
+      "🔑 দাম শুরু মাত্র ৩০ দিরহাম থেকে",
+      "⚡ বেশিরভাগ চাবি ৩০ মিনিটের মধ্যে তৈরি",
+      "🚗 সব চাবি হারিয়েছে? ঘটনাস্থলেই নতুন সেট",
+      "🕐 শহরজুড়ে ২৪/৭ জরুরি সেবা",
+      "💬 তাৎক্ষণিক দামের জন্য সহকারীকে জিজ্ঞাসা করুন",
+    ],
+    ai: {
+      title: "কিমাত আল-ইতকান সহকারী",
+      sub: "যেকোনো সেবা বা দাম সম্পর্কে জিজ্ঞাসা করুন",
+      placeholder: "যেমন: স্মার্ট রিমোট প্রোগ্রাম করতে কত?",
+      send: "পাঠান",
+      greeting: "স্বাগতম! আমি কিমাত আল-ইতকান সহকারী। যেকোনো সেবা সম্পর্কে জিজ্ঞাসা করুন — চাবি কাটা, রিমোট প্রোগ্রামিং, হারানো চাবি — আমি সঙ্গে সঙ্গে দাম বলে দেব। আমরা সমগ্র আরব আমিরাতে সেবা দিই।",
+      chips: ["দাম", "কাজের সময়", "ঠিকানা", "আপনারা কি আসেন?"],
+      estLabel: "আনুমানিক দাম",
+      estNote: "এটি আনুমানিক — চূড়ান্ত দাম সরাসরি নিশ্চিত হবে।",
+      thinking: "লিখছে…",
+    },
+    footer: "© 2026 কিমাত আল-ইতকান অটো কিজ · সমগ্র আরব আমিরাতে সেবা।",
+  },
+};
+
+
+// ---------- helpers ----------
+const $ = (sel, el=document) => el.querySelector(sel);
+const el = (html) => { const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; };
+const svc_keys = Object.keys(PRICES);
+
+// ---------- SVG icons ----------
+const ICON = {
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="14" r="4"/><path d="M12 14h9M18 14v4M21 14v4"/></svg>',
+  remote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="9" r="1.5"/><path d="M12 13v4"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l6 6-9 9H5v-6z"/><path d="M12 6l6 6"/></svg>',
+  chip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5c0 9 6 15 15 15l2-3-4-2-2 2c-3-1-6-4-7-7l2-2-2-4z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 00-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6a9.6 9.6 0 003.8 3.3c1.8.7 1.8.5 2.2.5.3 0 1.1-.5 1.3-.9.2-.5.2-.9.1-1z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>',
+  // ---- product-specific ----
+  blank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="12" r="4"/><circle cx="7" cy="12" r="1.3"/><path d="M11 12h10M17 12v3M21 12v3"/></svg>',
+  smartremote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.4"/><path d="M9 12h6M9 15h6M9 18h3"/></svg>',
+  flip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="3" width="8" height="8" rx="2"/><path d="M12 11l4 9M12 11l-1 5M16 20l3-1"/></svg>',
+  transponder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="8" width="12" height="8" rx="1.5"/><path d="M9 8V6M15 8V6M9 16v2M15 16v2M6 11H4M6 13H4M20 11h-2M20 13h-2"/></svg>',
+  shell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M6 8h12"/><circle cx="12" cy="14" r="2"/></svg>',
+  battery:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M7 12h4"/></svg>',
+  // ---- hours-specific ----
+  calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 004 0"/></svg>',
+};
+const svcIcons = [ICON.key,ICON.remote,ICON.shield,ICON.wrench,ICON.chip,ICON.clock];
+// one icon per product, in the same order as the products array
+const prodIcons = [ICON.blank,ICON.smartremote,ICON.flip,ICON.transponder,ICON.shell,ICON.battery];
+// one icon per hours row (Every day / Service area / Emergency)
+const hoursIcons = [ICON.calendar,ICON.globe,ICON.bell];
+
+// ---------- state ----------
+let lang = "en";
+let route = "home";
+let theme = "dark";
+let promoTimer=null;
+
+function t(){ return T[lang]; }
+const esc = (s)=> String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+// ---------- floating background glyphs ----------
+function buildFloaters(){
+  const bg = $(".bg");
+  const glyphs=["M6 12a4 4 0 108 0 4 4 0 00-8 0zm8 0h9m-3 0v3m3-3v3","M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z","M9 3h6v18H9zM12 7v2M12 11v2"];
+  for(let i=0;i<16;i++){
+    const left=(i*61)%100, dur=22+(i%7)*4, delay=(i%8)*-3, size=20+(i%4)*10, op=0.05+(i%3)*0.03;
+    const s=el(`<svg class="floater" viewBox="0 0 24 24" fill="none" stroke="#d9a441" stroke-width="1.4" stroke-linecap="round" style="left:${left}%;width:${size}px;height:${size}px;opacity:${op};animation-duration:${dur}s;animation-delay:${delay}s"><path d="${glyphs[i%3]}"/></svg>`);
+    bg.appendChild(s);
+  }
+}
+
+// ---------- price calculator ----------
+// (estimate() and PRICES/KEYWORDS come from the data block above)
+
+// ---------- live open/closed status (9:30 AM – 9:30 PM daily) ----------
+function statusPill(){
+  const st=t().status;
+  if(!st) return "";
+  const now=new Date();
+  const mins=now.getHours()*60+now.getMinutes();
+  const isOpen = mins>=570 && mins<1290;          // 09:30 = 570, 21:30 = 1290
+  const label = isOpen ? st.open : st.closed;
+  const note  = isOpen ? st.until : st.opens;
+  return `<span class="status ${isOpen?"is-open":"is-closed"}"><i></i><b>${esc(label)}</b><em>${esc(note)}</em></span>`;
+}
+
+// ---------- pages ----------
+function pageHome(){
+  const d=t();
+  const cards=[["services",ICON.key],["products",ICON.remote],["location",ICON.pin],["hours",ICON.clock],["reviews",ICON.shield],["contact",ICON.phone]];
+  const tiles=cards.map(([k,ic],i)=>`<button class="nav-tile" style="animation-delay:${i*70}ms" data-go="${k}"><span class="ti">${ic}</span><b>${esc(d.nav[k])}</b><span class="go">${esc(d.pages[k].t)} →</span></button>`).join("");
+  const title=d.hero_title.split("\n").map(l=>esc(l)).join("<br>");
+  return `<div class="page home">
+    <div class="hero">
+      <div class="eyebrow">${esc(d.tagline)}</div>
+      <h1>${title}</h1>
+      <p>${esc(d.hero_sub)}</p>
+      <div class="hero-key"><svg viewBox="0 0 260 70" fill="none" aria-hidden="true">
+        <g class="keyfx" fill="none" stroke="#d9a441" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="38" cy="35" r="26"/>
+          <path d="M64 35 H232"/>
+          <path d="M232 35 v18 M204 35 v14"/>
+        </g>
+      </svg></div>
+    </div>
+    <div class="explore-label">${esc(d.explore)}</div>
+    <div class="tiles">${tiles}</div>
+  </div>`;
+}
+
+function shell(num,title,sub,inner){
+  return `<div class="page"><div class="page-head"><span class="page-num">${num}</span><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></div>${inner}</div>`;
+}
+
+function pageServices(){
+  const d=t();
+  const g=d.services.map((s,i)=>`<div class="tile card-in" style="animation-delay:${i*60}ms"><span class="ic">${svcIcons[i]}</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><span class="price">${esc(s[2])} AED</span></div>`).join("");
+  return shell("01",d.pages.services.t,d.pages.services.s,`<div class="grid">${g}</div>`);
+}
+function pageProducts(){
+  const d=t();
+  const g=d.products.map((p,i)=>`<div class="tile card-in" style="animation-delay:${i*60}ms"><span class="ic">${prodIcons[i]||ICON.remote}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><span class="price">${esc(p[2])}</span></div>`).join("");
+  return shell("02",d.pages.products.t,d.pages.products.s,`<div class="grid">${g}</div>`);
+}
+function pageLocation(){
+  const d=t();
+  const addr=d.address.map((a,i)=>`<p class="${i===0?'strong':''}">${esc(a)}</p>`).join("");
+  const dirTitle=({en:"Getting here",ar:"كيف تصل إلينا",hi:"यहाँ कैसे पहुँचें",ur:"یہاں کیسے پہنچیں",bn:"কীভাবে আসবেন"})[lang]||"Getting here";
+  const dirNote=({
+    en:"Free parking right in front of the shop. We're easy to spot from the main road.",
+    ar:"موقف مجاني أمام المحل مباشرة. يسهل رؤيتنا من الشارع الرئيسي.",
+    hi:"दुकान के ठीक सामने मुफ़्त पार्किंग। मुख्य सड़क से हमें आसानी से देखा जा सकता है।",
+    ur:"دکان کے بالکل سامنے مفت پارکنگ۔ مرکزی سڑک سے ہمیں آسانی سے دیکھا جا سکتا ہے۔",
+    bn:"দোকানের ঠিক সামনেই বিনামূল্যে পার্কিং। প্রধান সড়ক থেকে সহজেই আমাদের দেখা যায়।"
+  })[lang]||"";
+  return shell("03",d.pages.location.t,d.pages.location.s,`<div class="grid">
+    <div class="info-box card-in"><span class="ic cut">${ICON.pin}</span>${addr}
+      <a class="maplink" href="https://maps.app.goo.gl/625EyXTHDK9mUV637" target="_blank" rel="noreferrer">${esc(d.openMaps)}</a></div>
+    <div class="info-box card-in" style="animation-delay:70ms"><span class="ic cut">${ICON.globe}</span>
+      <h3>${esc(dirTitle)}</h3><p>${esc(dirNote)}</p></div>
+    <div class="info-box card-in" style="animation-delay:140ms"><span class="ic cut">${ICON.clock}</span>
+      <h3>${esc(d.hoursRows[0][0])}</h3><div class="hrow"><b>${esc(d.hoursRows[0][1])}</b></div></div>
+  </div>`);
+}
+function pageHours(){
+  const d=t();
+  const g=d.hoursRows.map((r,i)=>`<div class="info-box card-in" style="animation-delay:${i*70}ms"><span class="ic cut">${hoursIcons[i]||ICON.clock}</span><h3>${esc(r[0])}</h3><div class="hrow"><b>${esc(r[1])}</b></div></div>`).join("");
+  return shell("04",d.pages.hours.t,d.pages.hours.s,`<div class="grid">${g}</div>`);
+}
+function pageReviews(){
+  const d=t();
+  const verified=({en:"Verified customer",ar:"عميل موثّق",hi:"सत्यापित ग्राहक",ur:"تصدیق شدہ گاہک",bn:"যাচাইকৃত গ্রাহক"})[lang]||"Verified customer";
+  const g=d.reviews.map((r,i)=>{
+    const name=(r[2]||"").replace(/^[—-]\s*/,"");
+    const initial=name.trim().charAt(0)||"?";
+    const meta=r[3]?`<div class="rv-meta">${esc(r[3])}</div>`:"";
+    return `<div class="review card-in" style="animation-delay:${i*80}ms">
+      <div class="stars">${esc(r[0])}</div>
+      <p>${esc(r[1])}</p>
+      <div class="rv-foot">
+        <span class="rv-av">${esc(initial)}</span>
+        <div class="rv-who">
+          <b>${esc(name)}</b>
+          ${meta}
+        </div>
+        <span class="rv-badge" title="${esc(verified)}">✓</span>
+      </div>
+    </div>`;
+  }).join("");
+  return shell("05",d.pages.reviews.t,d.pages.reviews.s,`<div class="grid reviews-grid">${g}</div>`);
+}
+function pageContact(){
+  const d=t(), c=d.contact;
+  const digits=c.phone.replace(/[^0-9]/g,"");                 // 0555217068
+  const intl="971"+digits.replace(/^0/,"");                    // 971555217068 (for tel/WhatsApp)
+  const tel="+"+intl;
+  const wa="https://wa.me/"+intl;
+  const subj=encodeURIComponent("Enquiry — Qimat Aletqan");
+  const mailto="mailto:"+c.email+"?subject="+subj;
+  // Gmail web compose — works on desktop even with no mail app installed
+  const gmail="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(c.email)+"&su="+subj;
+  const waLabel=({en:"WhatsApp",ar:"واتساب",hi:"व्हाट्सएप",ur:"واٹس ایپ",bn:"হোয়াটসঅ্যাপ"})[lang]||"WhatsApp";
+  const copied=({en:"Copied!",ar:"تم النسخ!",hi:"कॉपी हो गया!",ur:"کاپی ہو گیا!",bn:"কপি হয়েছে!"})[lang]||"Copied!";
+  const inner=`<div class="grid">
+    <div class="info-box card-in"><span class="ic">${ICON.phone}</span><h3>${esc(c.call)}</h3><a dir="ltr" href="tel:${tel}">${esc(c.phone)}</a></div>
+    <div class="info-box card-in" style="animation-delay:70ms"><span class="ic">${ICON.mail}</span><h3>${esc(c.mail)}</h3><a dir="ltr" href="${mailto}">${esc(c.email)}</a></div>
+    <div class="info-box card-in" style="animation-delay:140ms"><span class="ic">${ICON.pin}</span><h3>${esc(c.visit)}</h3><p>${esc(c.addr)}</p></div>
+  </div>
+  <div class="cta-row">
+    <a class="btn primary" id="callBtn" href="tel:${tel}" data-copy="${esc(tel)}" data-copied="${esc(copied)}">${ICON.phone}<span>${esc(c.btn1)}</span></a>
+    <a class="btn wa" href="${wa}" target="_blank" rel="noreferrer">${ICON.whatsapp}<span>${esc(waLabel)}</span></a>
+    <a class="btn ghost" id="mailBtn" href="${mailto}" data-gmail="${esc(gmail)}" data-copy="${esc(c.email)}" data-copied="${esc(copied)}">${ICON.mail}<span>${esc(c.btn2)}</span></a>
+  </div>`;
+  return shell("06",d.pages.contact.t,d.pages.contact.s,inner);
+}
+
+const PAGES={home:pageHome,services:pageServices,products:pageProducts,location:pageLocation,hours:pageHours,reviews:pageReviews,contact:pageContact};
+
+// ---------- promo bar ----------
+function startPromo(){
+  const promos=t().promos;
+  const track=$("#promoTrack");
+  track.innerHTML=promos.map((p,i)=>`<span class="promo-item ${i===0?'on':''}">${esc(p)}</span>`).join("");
+  const items=track.querySelectorAll(".promo-item");
+  let i=0;
+  clearInterval(promoTimer);
+  promoTimer=setInterval(()=>{
+    items[i].classList.remove("on");
+    i=(i+1)%items.length;
+    items[i].classList.add("on");
+  },3200);
+}
+
+// ---------- AI assistant ----------
+let aiMsgs=[];
+function aiGreeting(){ return {role:"assistant",text:t().ai.greeting}; }
+function renderAI(){
+  const d=t().ai, body=$("#aiBody");
+  body.innerHTML=aiMsgs.map(m=>{
+    let estHtml="";
+    if(m.est){
+      const rows=m.est.items.map(k=>`<div class="est-row"><span>${esc(PRICES[k][lang])}</span><b>${PRICES[k].base} ${PRICES[k].unit}</b></div>`).join("");
+      const totalLabel=({en:"Total",ar:"الإجمالي",hi:"कुल",ur:"کل",bn:"মোট"})[lang]||"Total";
+      estHtml=`<div class="est"><div class="est-label">${esc(d.estLabel)}</div>${rows}<div class="est-row total"><span>${esc(totalLabel)}</span><b>${m.est.total} AED</b></div><div class="est-note">${esc(d.estNote)}</div></div>`;
+    }
+    return `<div class="bubble ${m.role}"><div>${esc(m.text)}</div>${estHtml}</div>`;
+  }).join("");
+  if(aiBusy) body.insertAdjacentHTML("beforeend",`<div class="bubble assistant typing"><span></span><span></span><span></span></div>`);
+  body.scrollTop=body.scrollHeight;
+}
+// ---------- built-in offline assistant ----------
+// Works with no internet and no API key. Understands price, hours,
+// location, contact, and service-area questions in all 4 languages.
+const BIZ={ phone:"0555217068", email:"wisamkey@gmail.com", maps:"https://maps.app.goo.gl/625EyXTHDK9mUV637" };
+
+const AI_REPLIES={
+  en:{
+    price_lead:"Here's an estimate for that:",
+    price_none:"Tell me which service you need — key cutting, remote programming, a lost key, fob repair, immobilizer coding, or a battery — and I'll give you a price. For lost keys or programming, please have your car's make, model, and year ready.",
+    hours:"We're open every day from 9:30 AM to 9:30 PM.",
+    location:`We're in Al Qusais Industrial Area, Dubai, and we serve customers all across the UAE. Map: ${BIZ.maps}`,
+    contact:`You can reach us on phone/WhatsApp at ${BIZ.phone} or by email at ${BIZ.email}.`,
+    area:"We work strictly within the UAE — anywhere in the Emirates.",
+    greet:"Hello! Welcome to Qimat Aletqan. I can help with prices, services, our hours, location, or booking a visit. What do you need?",
+    services:"We offer key cutting, remote & smart-key programming, lost-key replacement, fob repair, immobilizer/transponder coding, and 24/7 emergency call-out. We also sell blank keys, smart remotes, flip keys, chips, shells, and batteries. Ask me the price of any of these!",
+    mobile:"Yes — we come to you. We offer a mobile service anywhere in the UAE, so if you're locked out or your car won't start, we can reach you. Call or WhatsApp us and share your location.",
+    timing:"Most keys are cut and programmed in under 30 minutes. Lost keys or full immobilizer coding can take a little longer depending on your car, but we're usually quick.",
+    brands:"We handle almost every make and model — Toyota, Nissan, Honda, Hyundai, Kia, Lexus, Mitsubishi, Ford, BMW, Mercedes, and many more. Tell me your car's make, model, and year and we'll confirm.",
+    payment:"We accept cash and card. For a mobile call-out, you pay once the job is done.",
+    warranty:"Our keys, remotes, and workmanship are guaranteed. If anything isn't working right after our service, bring it back and we'll sort it out.",
+    booking:`To book, just call or WhatsApp us at ${BIZ.phone} — tell us your car and location and we'll arrange a time. We're open 9:30 AM–9:30 PM every day.`,
+    lost:`Locked out or lost all your keys? No problem — we make a brand-new set on-site, and we can come to you anywhere in the UAE. Call/WhatsApp ${BIZ.phone} with your car's make, model, and year.`,
+    thanks:"You're welcome! Anything else I can help you with?",
+    fallback:`I can help with prices, our services, working hours (9:30 AM–9:30 PM daily), our Dubai location, mobile call-out, and contact details. Call or WhatsApp us at ${BIZ.phone}. We serve all across the UAE — what would you like to know?`,
+    note_est:"This is an estimate — the final price is confirmed in person.",
+  },
+  ar:{
+    price_lead:"إليك تقديرًا لذلك:",
+    price_none:"أخبرني بالخدمة التي تريدها — قص مفتاح، برمجة ريموت، مفتاح مفقود، إصلاح ريموت، برمجة إيموبيلايزر، أو بطارية — وسأعطيك السعر. للمفاتيح المفقودة أو البرمجة، يُرجى تجهيز نوع سيارتك وموديلها وسنة الصنع.",
+    hours:"نعمل كل يوم من الساعة ٩:٣٠ صباحًا حتى ٩:٣٠ مساءً.",
+    location:`نحن في القصيص الصناعية بدبي، ونخدم العملاء في جميع أنحاء الإمارات. الخريطة: ${BIZ.maps}`,
+    contact:`يمكنك التواصل معنا هاتفيًا أو عبر واتساب على ${BIZ.phone} أو بالبريد ${BIZ.email}.`,
+    area:"نعمل داخل الإمارات فقط — في أي مكان بالدولة.",
+    greet:"مرحبًا! أهلاً بك في قمة الاتقان. أستطيع مساعدتك في الأسعار والخدمات وأوقات العمل والموقع أو حجز موعد. ماذا تحتاج؟",
+    services:"نقدّم قص المفاتيح، وبرمجة الريموت والمفاتيح الذكية، وبدل المفاتيح المفقودة، وإصلاح الريموت، وبرمجة الإيموبيلايزر/الترانسبوندر، وخدمة طوارئ ٢٤/٧. كما نبيع مفاتيح خام، وريموتات ذكية، ومفاتيح قابلة للطي، وشرائح، وأغلفة، وبطاريات. اسألني عن سعر أي منها!",
+    mobile:"نعم — نأتي إليك. نوفّر خدمة متنقلة في أي مكان بالإمارات، فإذا كنت محتجزًا خارج سيارتك أو لا تعمل، نصل إليك. اتصل أو راسلنا على واتساب وأرسل موقعك.",
+    timing:"معظم المفاتيح تُقص وتُبرمج في أقل من ٣٠ دقيقة. المفاتيح المفقودة أو برمجة الإيموبيلايزر الكاملة قد تستغرق وقتًا أطول قليلاً حسب سيارتك، لكننا سريعون عادةً.",
+    brands:"نتعامل مع معظم الأنواع والموديلات — تويوتا، نيسان، هوندا، هيونداي، كيا، لكزس، ميتسوبيشي، فورد، بي إم دبليو، مرسيدس، وغيرها الكثير. أخبرني بنوع سيارتك وموديلها وسنتها لنؤكد لك.",
+    payment:"نقبل الدفع نقدًا وبالبطاقة. وفي الخدمة المتنقلة، تدفع بعد إنجاز العمل.",
+    warranty:"مفاتيحنا وريموتاتنا وعملنا مضمونة. إذا لم يعمل أي شيء بشكل صحيح بعد خدمتنا، أعده إلينا وسنصلحه.",
+    booking:`للحجز، فقط اتصل أو راسلنا على واتساب ${BIZ.phone} — أخبرنا بسيارتك وموقعك وسنرتب موعدًا. نعمل من ٩:٣٠ ص حتى ٩:٣٠ م كل يوم.`,
+    lost:`محتجز خارج سيارتك أو فقدت كل مفاتيحك؟ لا مشكلة — نصنع طقمًا جديدًا في الموقع، ونصل إليك في أي مكان بالإمارات. اتصل/راسلنا على ${BIZ.phone} مع نوع سيارتك وموديلها وسنتها.`,
+    thanks:"العفو! هل من شيء آخر أساعدك به؟",
+    fallback:`أستطيع المساعدة في الأسعار والخدمات وأوقات العمل (٩:٣٠ ص–٩:٣٠ م يوميًا) وموقعنا في دبي والخدمة المتنقلة وبيانات التواصل. اتصل أو راسلنا على واتساب ${BIZ.phone}. نخدم جميع أنحاء الإمارات — ماذا تودّ أن تعرف؟`,
+    note_est:"هذا تقدير — يُؤكَّد السعر النهائي شخصيًا.",
+  },
+  hi:{
+    price_lead:"इसका अनुमान यह रहा:",
+    price_none:"बताइए आपको कौन-सी सेवा चाहिए — चाबी काटना, रिमोट प्रोग्रामिंग, खोई चाबी, फ़ॉब मरम्मत, इमोबिलाइज़र कोडिंग, या बैटरी — और मैं दाम बता दूँगा। खोई चाबी या प्रोग्रामिंग के लिए कार का मेक, मॉडल और साल तैयार रखें।",
+    hours:"हम हर दिन सुबह 9:30 से रात 9:30 बजे तक खुले रहते हैं।",
+    location:`हम अल क़ुसैस इंडस्ट्रियल एरिया, दुबई में हैं, और पूरे यूएई में सेवा देते हैं। मैप: ${BIZ.maps}`,
+    contact:`आप हमें फ़ोन/व्हाट्सएप ${BIZ.phone} पर या ईमेल ${BIZ.email} पर संपर्क कर सकते हैं।`,
+    area:"हम सिर्फ़ यूएई के भीतर काम करते हैं — अमीरात में कहीं भी।",
+    greet:"नमस्ते! क़ीमत अल-इतक़ान में आपका स्वागत है। मैं दाम, सेवाओं, समय, स्थान या विज़िट बुक करने में मदद कर सकता हूँ। आपको क्या चाहिए?",
+    services:"हम चाबी काटना, रिमोट व स्मार्ट-की प्रोग्रामिंग, खोई चाबी का बदल, फ़ॉब मरम्मत, इमोबिलाइज़र/ट्रांसपोंडर कोडिंग, और 24/7 आपातकालीन सेवा देते हैं। हम ब्लैंक चाबियाँ, स्मार्ट रिमोट, फ्लिप चाबियाँ, चिप, शेल और बैटरी भी बेचते हैं। किसी का भी दाम पूछें!",
+    mobile:"हाँ — हम आप तक आते हैं। हम पूरे यूएई में मोबाइल सेवा देते हैं, तो अगर आप बाहर लॉक हो गए हैं या कार स्टार्ट नहीं हो रही, हम पहुँच सकते हैं। कॉल या व्हाट्सएप करें और अपनी लोकेशन भेजें।",
+    timing:"ज़्यादातर चाबियाँ 30 मिनट से कम में कट और प्रोग्राम हो जाती हैं। खोई चाबी या पूरी इमोबिलाइज़र कोडिंग में कार के हिसाब से थोड़ा ज़्यादा समय लग सकता है, पर हम आम तौर पर तेज़ हैं।",
+    brands:"हम लगभग हर मेक और मॉडल संभालते हैं — टोयोटा, निसान, होंडा, हुंडई, किआ, लेक्सस, मित्सुबिशी, फोर्ड, बीएमडब्ल्यू, मर्सिडीज़, और बहुत कुछ। अपनी कार का मेक, मॉडल और साल बताएँ, हम पुष्टि कर देंगे।",
+    payment:"हम नकद और कार्ड स्वीकार करते हैं। मोबाइल सेवा में, काम पूरा होने के बाद भुगतान करें।",
+    warranty:"हमारी चाबियाँ, रिमोट और काम की गारंटी है। अगर हमारी सेवा के बाद कुछ ठीक से काम न करे, वापस लाएँ, हम ठीक कर देंगे।",
+    booking:`बुक करने के लिए बस ${BIZ.phone} पर कॉल या व्हाट्सएप करें — अपनी कार और लोकेशन बताएँ, हम समय तय कर देंगे। हम हर दिन 9:30 AM–9:30 PM खुले हैं।`,
+    lost:`बाहर लॉक हो गए या सारी चाबियाँ खो गईं? कोई बात नहीं — हम मौके पर नया सेट बनाते हैं, और पूरे यूएई में आप तक आ सकते हैं। ${BIZ.phone} पर कॉल/व्हाट्सएप करें, कार का मेक, मॉडल और साल बताएँ।`,
+    thanks:"आपका स्वागत है! और कुछ मदद चाहिए?",
+    fallback:`मैं दाम, सेवाओं, काम के घंटे (रोज़ 9:30 AM–9:30 PM), दुबई में हमारे स्थान, मोबाइल सेवा और संपर्क में मदद कर सकता हूँ। ${BIZ.phone} पर कॉल या व्हाट्सएप करें। हम पूरे यूएई में सेवा देते हैं — आप क्या जानना चाहेंगे?`,
+    note_est:"यह एक अनुमान है — अंतिम दाम व्यक्तिगत रूप से तय होगा।",
+  },
+  ur:{
+    price_lead:"اس کا تخمینہ حاضر ہے:",
+    price_none:"بتائیں آپ کو کون سی خدمت چاہیے — چابی کاٹنا، ریموٹ پروگرامنگ، گمشدہ چابی، فوب مرمت، اموبلائزر کوڈنگ، یا بیٹری — اور میں قیمت بتا دوں گا۔ گمشدہ چابی یا پروگرامنگ کے لیے اپنی گاڑی کا میک، ماڈل اور سال تیار رکھیں۔",
+    hours:"ہم ہر روز صبح 9:30 سے رات 9:30 بجے تک کھلے رہتے ہیں۔",
+    location:`ہم القصیص انڈسٹریل ایریا، دبئی میں ہیں، اور پورے متحدہ عرب امارات میں خدمت دیتے ہیں۔ نقشہ: ${BIZ.maps}`,
+    contact:`آپ ہم سے فون/واٹس ایپ ${BIZ.phone} پر یا ای میل ${BIZ.email} پر رابطہ کر سکتے ہیں۔`,
+    area:"ہم صرف متحدہ عرب امارات کے اندر کام کرتے ہیں — امارات میں کہیں بھی۔",
+    greet:"خوش آمدید! قمۃ الاتقان میں خوش آمدید۔ میں قیمتوں، خدمات، اوقات، مقام یا وزٹ بُک کرنے میں مدد کر سکتا ہوں۔ آپ کو کیا چاہیے؟",
+    services:"ہم چابی کاٹنا، ریموٹ و اسمارٹ کی پروگرامنگ، گمشدہ چابی کا متبادل، فوب مرمت، اموبلائزر/ٹرانسپونڈر کوڈنگ، اور 24/7 ایمرجنسی خدمت دیتے ہیں۔ ہم خالی چابیاں، اسمارٹ ریموٹ، فلپ چابیاں، چپ، شیل اور بیٹری بھی بیچتے ہیں۔ کسی کی بھی قیمت پوچھیں!",
+    mobile:"جی ہاں — ہم آپ تک آتے ہیں۔ ہم پورے متحدہ عرب امارات میں موبائل سروس دیتے ہیں، تو اگر آپ باہر لاک ہو گئے ہیں یا گاڑی اسٹارٹ نہیں ہو رہی، ہم پہنچ سکتے ہیں۔ کال یا واٹس ایپ کریں اور اپنی لوکیشن بھیجیں۔",
+    timing:"زیادہ تر چابیاں 30 منٹ سے کم میں کٹ اور پروگرام ہو جاتی ہیں۔ گمشدہ چابی یا مکمل اموبلائزر کوڈنگ میں گاڑی کے حساب سے کچھ زیادہ وقت لگ سکتا ہے، مگر ہم عموماً تیز ہیں۔",
+    brands:"ہم تقریباً ہر میک اور ماڈل سنبھالتے ہیں — ٹویوٹا، نسان، ہونڈا، ہنڈائی، کیا، لیکسز، مٹسوبشی، فورڈ، بی ایم ڈبلیو، مرسڈیز، اور بہت کچھ۔ اپنی گاڑی کا میک، ماڈل اور سال بتائیں، ہم تصدیق کر دیں گے۔",
+    payment:"ہم نقد اور کارڈ قبول کرتے ہیں۔ موبائل سروس میں، کام مکمل ہونے کے بعد ادائیگی کریں۔",
+    warranty:"ہماری چابیاں، ریموٹ اور کام کی گارنٹی ہے۔ اگر ہماری سروس کے بعد کچھ ٹھیک کام نہ کرے، واپس لے آئیں، ہم درست کر دیں گے۔",
+    booking:`بُک کرنے کے لیے بس ${BIZ.phone} پر کال یا واٹس ایپ کریں — اپنی گاڑی اور لوکیشن بتائیں، ہم وقت طے کر دیں گے۔ ہم ہر روز 9:30 AM–9:30 PM کھلے ہیں۔`,
+    lost:`باہر لاک ہو گئے یا ساری چابیاں کھو گئیں؟ کوئی بات نہیں — ہم موقع پر نیا سیٹ بناتے ہیں، اور پورے متحدہ عرب امارات میں آپ تک آ سکتے ہیں۔ ${BIZ.phone} پر کال/واٹس ایپ کریں، گاڑی کا میک، ماڈل اور سال بتائیں۔`,
+    thanks:"خوش آمدید! کچھ اور مدد چاہیے؟",
+    fallback:`میں قیمتوں، خدمات، اوقاتِ کار (روزانہ 9:30 AM–9:30 PM)، دبئی میں ہمارے مقام، موبائل سروس اور رابطے میں مدد کر سکتا ہوں۔ ${BIZ.phone} پر کال یا واٹس ایپ کریں۔ ہم پورے متحدہ عرب امارات میں خدمت دیتے ہیں — آپ کیا جاننا چاہیں گے؟`,
+    note_est:"یہ ایک تخمینہ ہے — حتمی قیمت بالمشافہ طے ہوگی۔",
+  },
+  bn:{
+    price_lead:"এর আনুমানিক দাম:",
+    price_none:"কোন সেবাটি লাগবে বলুন — চাবি কাটা, রিমোট প্রোগ্রামিং, হারানো চাবি, ফব মেরামত, ইমোবিলাইজার কোডিং, বা ব্যাটারি — আমি দাম বলে দেব। হারানো চাবি বা প্রোগ্রামিংয়ের জন্য গাড়ির মেক, মডেল ও সাল হাতে রাখুন।",
+    hours:"আমরা প্রতিদিন সকাল ৯:৩০ থেকে রাত ৯:৩০ পর্যন্ত খোলা থাকি।",
+    location:`আমরা আল কুসাইস ইন্ডাস্ট্রিয়াল এরিয়া, দুবাইতে আছি এবং সমগ্র আরব আমিরাতে সেবা দিই। ম্যাপ: ${BIZ.maps}`,
+    contact:`আপনি ফোন/হোয়াটসঅ্যাপে ${BIZ.phone} নম্বরে বা ইমেইলে ${BIZ.email} ঠিকানায় যোগাযোগ করতে পারেন।`,
+    area:"আমরা কেবল সংযুক্ত আরব আমিরাতের ভেতরেই কাজ করি — আমিরাতের যেকোনো জায়গায়।",
+    greet:"স্বাগতম! কিমাত আল-ইতকানে আপনাকে স্বাগত। আমি দাম, সেবা, সময়, ঠিকানা বা অ্যাপয়েন্টমেন্ট নিয়ে সাহায্য করতে পারি। কী প্রয়োজন?",
+    services:"আমরা চাবি কাটা, রিমোট ও স্মার্ট-কি প্রোগ্রামিং, হারানো চাবির বদলি, ফব মেরামত, ইমোবিলাইজার/ট্রান্সপন্ডার কোডিং এবং ২৪/৭ জরুরি সেবা দিই। এছাড়া ফাঁকা চাবি, স্মার্ট রিমোট, ফ্লিপ চাবি, চিপ, শেল ও ব্যাটারি বিক্রি করি। যেকোনোটির দাম জিজ্ঞাসা করুন!",
+    mobile:"হ্যাঁ — আমরা আপনার কাছে আসি। সমগ্র আরব আমিরাতে আমাদের মোবাইল সেবা আছে, তাই গাড়ির বাইরে আটকে গেলে বা গাড়ি স্টার্ট না নিলে আমরা পৌঁছাতে পারি। কল বা হোয়াটসঅ্যাপ করে আপনার লোকেশন পাঠান।",
+    timing:"বেশিরভাগ চাবি ৩০ মিনিটের কম সময়ে কাটা ও প্রোগ্রাম হয়ে যায়। হারানো চাবি বা পূর্ণ ইমোবিলাইজার কোডিংয়ে গাড়ি অনুযায়ী একটু বেশি সময় লাগতে পারে, তবে সাধারণত আমরা দ্রুতই কাজ করি।",
+    brands:"আমরা প্রায় সব মেক ও মডেল সামলাই — টয়োটা, নিসান, হোন্ডা, হুন্দাই, কিয়া, লেক্সাস, মিতসুবিশি, ফোর্ড, বিএমডব্লিউ, মার্সিডিজসহ আরও অনেক। আপনার গাড়ির মেক, মডেল ও সাল বলুন, আমরা নিশ্চিত করে দেব।",
+    payment:"আমরা নগদ ও কার্ড দুটোই নিই। মোবাইল সেবার ক্ষেত্রে কাজ শেষ হলে টাকা দেবেন।",
+    warranty:"আমাদের চাবি, রিমোট ও কাজের গ্যারান্টি আছে। আমাদের সেবার পরে কিছু ঠিকমতো কাজ না করলে ফিরিয়ে আনুন, আমরা ঠিক করে দেব।",
+    booking:`বুক করতে ${BIZ.phone} নম্বরে কল বা হোয়াটসঅ্যাপ করুন — গাড়ি ও লোকেশন জানান, আমরা সময় ঠিক করে দেব। আমরা প্রতিদিন সকাল ৯:৩০ – রাত ৯:৩০ খোলা।`,
+    lost:`গাড়ির বাইরে আটকে গেছেন বা সব চাবি হারিয়েছেন? সমস্যা নেই — আমরা ঘটনাস্থলেই নতুন সেট বানাই এবং সমগ্র আমিরাতে আপনার কাছে পৌঁছাতে পারি। ${BIZ.phone} নম্বরে কল/হোয়াটসঅ্যাপ করে গাড়ির মেক, মডেল ও সাল জানান।`,
+    thanks:"আপনাকে স্বাগতম! আর কিছু সাহায্য লাগবে?",
+    fallback:`আমি দাম, সেবা, কাজের সময় (প্রতিদিন সকাল ৯:৩০ – রাত ৯:৩০), দুবাইয়ে আমাদের ঠিকানা, মোবাইল সেবা ও যোগাযোগ নিয়ে সাহায্য করতে পারি। ${BIZ.phone} নম্বরে কল বা হোয়াটসঅ্যাপ করুন। আমরা সমগ্র আমিরাতে সেবা দিই — কী জানতে চান?`,
+    note_est:"এটি আনুমানিক — চূড়ান্ত দাম সরাসরি নিশ্চিত হবে।",
+  },
+};
+// checked top-to-bottom; put more specific intents first
+const INTENT={
+  thanks:["thank","thanks","thx","شكرا","مشكور","धन्यवाद","शुक्रिया","شکریہ","تھینک","ধন্যবাদ","থ্যাংক"],
+  lost:["lost","locked out","lockout","stuck outside","no keys","all keys","مفقود","فقدت","اقفلت","محتجز","محبوس","खोई","खो गई","लॉक हो","फँस","گمشدہ","کھو گئ","لاک ہو","پھنس","হারিয়ে","হারানো","আটকে","সব চাবি","লক হয়ে"],
+  mobile:["come to me","mobile","call out","call-out","onsite","on-site","on site","at my","reach me","house","home service","متنقل","تأتون","تجون","تيجون","عندي","لبيت","موقعي","आप आ","मोबाइल","घर","मौके","آپ آ","موبائل","گھر","موقع","আসবেন","আসেন","বাসায়","আমার কাছে","মোবাইল সেবা"],
+  timing:["how long","how much time","duration","minutes","fast","quick","wait","كم يستغرق","كم ياخذ","مدة","دقايق","دقائق","بسرعة","سريع","कितना समय","कितनी देर","मिनट","जल्दी","کتنا وقت","کتنی دیر","منٹ","جلدی","কত সময়","কতক্ষণ","মিনিট","দ্রুত","তাড়াতাড়ি"],
+  brands:["brand","make","model","toyota","nissan","honda","hyundai","kia","lexus","ford","bmw","mercedes","mitsubishi","noevo","نوع","ماركة","موديل","تويوتا","نيسان","هوندا","लेक्सस","ब्रांड","मॉडल","टोयोटा","برانڈ","ماڈل","ٹویوٹا","نسان","ব্র্যান্ড","মডেল","টয়োটা","নিসান","হোন্ডা"],
+  payment:["pay","payment","cash","card","visa","mastercard","دفع","نقد","كاش","بطاقة","فيزا","भुगतान","नकद","कार्ड","ادائیگی","نقد","کارڈ","کیش","পেমেন্ট","নগদ","কার্ড","টাকা"],
+  warranty:["warranty","guarantee","guaranteed","refund","if it doesn","not work","ضمان","كفالة","مضمون","गारंटी","वारंटी","गारंटीड","گارنٹی","ضمانت","গ্যারান্টি","ওয়ারেন্টি"],
+  booking:["book","booking","appointment","reserve","schedule","order","احجز","حجز","موعد","بوك","बुक","अपॉइंटमेंट","बुकिंग","समय","بُک","اپائنٹمنٹ","وقت لینا","বুক","অ্যাপয়েন্টমেন্ট","সময় নিতে"],
+  services:["service","services","what do you do","what do you offer","offer","menu","list","خدمة","خدمات","ماذا تقدم","وش تسوون","सेवा","सेवाएँ","क्या करते","کیا کرتے","خدمت","خدمات","کیا پیش","সেবা","কী কী করেন","কি কি করেন"],
+  hours:["hour","time","open","close","when","اوقات","الوقت","متى","تفتح","مفتوح","دوام","समय","घंटे","कब","खुल","بند","وقت","کب","کھل","সময়","কখন","খোলা","বন্ধ"],
+  location:["where","location","address","map","directions","اين","أين","الموقع","العنوان","خريطة","وين","कहाँ","पता","स्थान","मैप","کہاں","مقام","پتہ","نقشہ","কোথায়","ঠিকানা","ম্যাপ","অবস্থান"],
+  contact:["phone","call","whatsapp","number","email","mail","contact","reach","اتصل","رقم","هاتف","بريد","واتساب","تواصل","फ़ोन","कॉल","नंबर","ईमेल","संपर्क","فون","کال","نمبر","ای میل","رابطہ","ফোন","কল","নম্বর","ইমেইল","যোগাযোগ","হোয়াটসঅ্যাপ"],
+  area:["uae","emirates","dubai","abu dhabi","sharjah","ajman","country","outside","الامارات","الإمارات","دبي","خارج","الدولة","यूएई","अमीरात","दुबई","बाहर","امارات","دبئی","باہر","ملک","আমিরাত","দুবাই","বাইরে","শারজাহ"],
+  greet:["hi ","hello","hey","salam","salaam","good morning","good evening","مرحبا","سلام","هاي","اهلا","नमस्ते","हैलो","हाय","السلام","ہیلو","سلام","ہائے","হ্যালো","সালাম","নমস্কার","হাই"],
+};
+function detect(text){
+  const q=text.toLowerCase();
+  for(const intent in INTENT){ if(INTENT[intent].some(w=>q.includes(w))) return intent; }
+  return null;
+}
+
+let aiBusy=false;
+function aiSend(){
+  const input=$("#aiInput"), q=input.value.trim();
+  if(!q||aiBusy) return;
+  input.value="";
+  aiMsgs.push({role:"user",text:q});
+  const est=estimate(q);
+  aiBusy=true; renderAI();
+
+  // build the reply locally — no network needed
+  const R=AI_REPLIES[lang];
+  const intent=detect(q);
+  let reply="";
+
+  if(intent==="lost"){
+    reply=R.lost;                     // reassuring lost-key answer (estimate card still attaches if detected)
+  }else if(est){
+    reply=R.price_lead;               // itemized estimate card is attached separately
+  }else if(intent && R[intent]){
+    reply=R[intent];                  // hours, location, contact, area, greet, services, mobile, timing, brands, payment, warranty, booking, thanks
+  }else{
+    reply=R.fallback;
+  }
+
+  // small, natural delay so it feels responsive
+  setTimeout(()=>{
+    aiBusy=false;
+    aiMsgs.push({role:"assistant",text:reply,est});
+    renderAI();
+  },450);
+}
+
+// ---------- render shell ----------
+function render(){
+  const d=t();
+  document.documentElement.lang=lang;
+  document.documentElement.dir=d.dir;
+  document.body.className="lang-"+lang+" theme-"+theme;
+  document.documentElement.className="theme-"+theme;
+  const tc=document.querySelector('meta[name="theme-color"]');
+  if(tc) tc.setAttribute("content", theme==="light" ? "#f7f4ec" : "#0b111c");
+
+  const navBtns=["home","services","products","location","hours","reviews","contact"]
+    .map(k=>`<button class="${route===k?'active':''}" data-go="${k}">${esc(d.nav[k])}</button>`).join("");
+
+  $("#app").innerHTML=`
+    <header class="nav">
+      <button class="brand" data-go="home"><svg viewBox="0 0 60 28" fill="none" aria-hidden="true">
+        <g fill="none" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="14" cy="14" r="10"/>
+          <path d="M24 14 H54"/>
+          <path d="M54 14 v7 M44 14 v6"/>
+        </g>
+      </svg><b>${esc(d.brand)}</b></button>
+      <nav class="links">${navBtns}</nav>
+      <div class="nav-right">
+        ${statusPill()}
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">${theme==="dark"?ICON.sun:ICON.moon}</button>
+        <div class="lang-wrap"><select class="lang" id="langSel"><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="bn">বাংলা</option></select></div>
+      </div>
+    </header>
+    <div class="promo"><div class="promo-track" id="promoTrack"></div></div>
+    <main class="stage" id="stage">${PAGES[route]()}</main>
+    <footer class="foot">${esc(d.footer)}</footer>
+    <button class="ai-fab" id="aiFab" aria-label="Open assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 00-9 9c0 1.6.4 3 1.2 4.3L3 21l4.7-1.2A9 9 0 1012 3z"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/></svg></button>
+    <div class="ai-panel" id="aiPanel">
+      <div class="ai-head"><div><b>${esc(d.ai.title)}</b><span>${esc(d.ai.sub)}</span></div><button class="ai-x" id="aiClose" aria-label="Close">✕</button></div>
+      <div class="ai-body" id="aiBody"></div>
+      <div class="ai-chips" id="aiChips">${(d.ai.chips||[]).map(c=>`<button class="chip" data-chip="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <div class="ai-input"><input id="aiInput" placeholder="${esc(d.ai.placeholder)}"><button id="aiSendBtn">${esc(d.ai.send)}</button></div>
+    </div>`;
+
+  $("#langSel").value=lang;
+
+  // wire nav
+  $("#app").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+
+  // --- Call / Email buttons: make sure something useful ALWAYS happens ---
+  const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"");
+  function flash(btn,msg){
+    const span=btn.querySelector("span"); if(!span) return;
+    const old=span.textContent; span.textContent=msg; btn.classList.add("done");
+    setTimeout(()=>{ span.textContent=old; btn.classList.remove("done"); },1800);
+  }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt);
+    const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); return Promise.resolve();
+  }
+  const callBtn=$("#callBtn");
+  if(callBtn) callBtn.addEventListener("click",(e)=>{
+    if(isMobile) return;                    // phones: let tel: dial normally
+    e.preventDefault();                     // desktop: copy the number instead of doing nothing
+    copyText(callBtn.dataset.copy).then(()=>flash(callBtn,callBtn.dataset.copied+" "+callBtn.dataset.copy));
+  });
+  const mailBtn=$("#mailBtn");
+  if(mailBtn) mailBtn.addEventListener("click",(e)=>{
+    if(isMobile) return;                    // phones: let mailto: open the mail app
+    e.preventDefault();                     // desktop: open Gmail compose in a new tab
+    const w=window.open(mailBtn.dataset.gmail,"_blank","noopener");
+    if(!w) copyText(mailBtn.dataset.copy).then(()=>flash(mailBtn,mailBtn.dataset.copied));
+  });
+  $("#langSel").addEventListener("change",e=>{ lang=e.target.value; aiMsgs=[aiGreeting()]; render(); });
+  const themeBtn=$("#themeBtn");
+  if(themeBtn) themeBtn.addEventListener("click",()=>{
+    theme = (theme==="dark") ? "light" : "dark";
+    try{ localStorage.setItem("qa-theme",theme); }catch(e){}
+    render();
+  });
+
+  // assistant wiring
+  $("#aiFab").addEventListener("click",()=>{ $("#aiPanel").classList.add("show"); $("#aiFab").classList.add("hidden"); });
+  $("#aiClose").addEventListener("click",()=>{ $("#aiPanel").classList.remove("show"); $("#aiFab").classList.remove("hidden"); });
+  $("#aiSendBtn").addEventListener("click",aiSend);
+  const chipBox=$("#aiChips");
+  if(chipBox) chipBox.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>{
+    const inp=$("#aiInput"); if(!inp) return;
+    inp.value=b.dataset.chip; aiSend();
+  }));
+  $("#aiInput").addEventListener("keydown",e=>{ if(e.key==="Enter") aiSend(); });
+  if(aiMsgs.length===0) aiMsgs=[aiGreeting()];
+  renderAI();
+
+  startPromo();
+}
+
+function go(r){ route=r; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+// ---------- boot ----------
+// restore saved theme, otherwise follow the device's system setting
+try{
+  const saved=localStorage.getItem("qa-theme");
+  if(saved==="light"||saved==="dark") theme=saved;
+  else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) theme="light";
+}catch(e){}
+buildFloaters();
+aiMsgs=[aiGreeting()];
+render();
+
+// scroll progress bar
+window.addEventListener("scroll",()=>{
+  const h=document.documentElement;
+  const max=(h.scrollHeight-h.clientHeight)||1;
+  const pct=Math.min(100,Math.max(0,(h.scrollTop/max)*100));
+  const bar=document.getElementById("progress");
+  if(bar) bar.style.width=pct+"%";
+},{passive:true});
+
+// keep the open/closed pill honest — refresh it every minute
+setInterval(()=>{
+  const holder=document.querySelector(".nav-right");
+  if(!holder) return;
+  const old=holder.querySelector(".status");
+  const html=statusPill();
+  if(!html) return;
+  const fresh=el(html);
+  if(old) holder.replaceChild(fresh,old); else holder.insertBefore(fresh,holder.firstChild);
+},60000);
+
+// press "/" to jump straight into the assistant
+window.addEventListener("keydown",(e)=>{
+  if(e.key==="/" && document.activeElement && document.activeElement.tagName!=="INPUT"){
+    e.preventDefault();
+    const fab=document.getElementById("aiFab"), panel=document.getElementById("aiPanel"), inp=document.getElementById("aiInput");
+    if(panel && fab){ panel.classList.add("show"); fab.classList.add("hidden"); if(inp) inp.focus(); }
+  }
+});
+</script>
+</body>
+</html>
